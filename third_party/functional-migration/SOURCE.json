@@ -313,22 +313,22 @@
       "source": "desktop/styles.css",
       "destination": "apps/desktop/public/workspace/styles.css",
       "source_sha256": "944c2d4f5f81fba6cb8e84d8855506a9258a15ad97d93e49dc99fd3bc0a2641b",
-      "destination_sha256": "4e7cae1acb2031e3d596f11fea129910774dc5191659030f2ab58a6e9bd77177",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；会话与消息加载反馈，区分连接、读取、空数据及失败状态"
+      "destination_sha256": "5c98076b230ecc112625f5351dc369d471adb8c6587b14105ce8f2abe5070a0f",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；会话与消息加载反馈，区分连接、读取、空数据及失败状态；统一视觉层级、AI长文排版、列表与看板卡片样式"
     },
     {
       "source": "desktop/ai.css",
       "destination": "apps/desktop/public/workspace/ai.css",
       "source_sha256": "8c2931adbfdeeecf20822aaa8c673eb854796f79e80520361b5c447bca478142",
-      "destination_sha256": "17baf3e3c1f50b908106ce4a71a2a9a4676936080e5ff9fb814749023a42ebf2",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动"
+      "destination_sha256": "46f306d7475eb558eb211080cd63421a05b5e65efcb9b8abdec78b3335f43432",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；统一视觉层级、AI长文排版、列表与看板卡片样式"
     },
     {
       "source": "desktop/dashboard.css",
       "destination": "apps/desktop/public/workspace/dashboard.css",
       "source_sha256": "526200ef07dfa3094a0510c58109471d2490fcaf802557c831a0f2ab7baf3ef5",
-      "destination_sha256": "18c3a83a7a568bb7e5e1169db1418164ed4611b1dcc77bf454ca936bccb19b59",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+      "destination_sha256": "926a2dde760eb9db50d7f52f08f14d4b4ef2e656e978446a753285a9e9ea4e13",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一视觉层级、AI长文排版、列表与看板卡片样式"
     },
     {
       "source": "desktop/tasks.css",

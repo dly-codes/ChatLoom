@@ -12,3 +12,6 @@
 #conversation>.loading-state{height:100%;min-height:200px}
 @keyframes loading-rotate{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loading-spinner{animation:none}}
+
+/* 统一列表层级与反馈。 */
+.session-row{border-bottom:1px solid #f1f4f1}.session-row:hover{background:#f7faf7}.session-row .session.active{box-shadow:inset 3px 0 #44845e}.session.group .avatar{border-radius:10px}.session-check{transform:scale(1.05)}.sidebar>header p{color:#91a097}.search-row{position:sticky;top:0;z-index:2;background:#fff;padding-top:2px}.chat-header{box-shadow:0 1px 4px #304f3810}.empty-icon{box-shadow:0 3px 14px #47765c18}
