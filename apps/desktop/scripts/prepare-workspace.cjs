@@ -1,0 +1,3 @@
+const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');const dest=path.join(root,'public/workspace/vendor');fs.mkdirSync(dest,{recursive:true});for(const [src,name]of [['marked/lib/marked.umd.js','marked.umd.js'],['dompurify/dist/purify.min.js','purify.min.js']])fs.copyFileSync(path.join(root,'node_modules',src),path.join(dest,name));
+
+for(const pkg of ['marked','dompurify']){for(const name of ['LICENSE','LICENSE.md','LICENSE.txt']){const source=path.join(root,'node_modules',pkg,name);if(fs.existsSync(source)){fs.copyFileSync(source,path.join(dest,pkg+'.LICENSE'));break;}}}

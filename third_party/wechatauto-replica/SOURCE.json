@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/fanyuantaier/wechatauto-replica",
+  "upstream_base_commit": "51b39068c560ba62bfe604ff46bccfa13f3f09c9",
+  "license": "Apache-2.0",
+  "source_is_modified_workspace": true,
+  "files": [
+    {
+      "original": "wechatauto/db.py",
+      "destination": "backend/src/chatloom/adapters/wechat/v4/vendor_db.py",
+      "source_sha256": "8afd1ebb7345a9dd826118f73e990b566f2c0920a600f64e2a4014a29b16ad27",
+      "changes": [
+        "使用本地工作区版本，差异见local-workspace.patch",
+        "保留原声明并增加来源注释",
+        "替换日志模块导入，不改变加密/WAL逻辑"
+      ],
+      "destination_sha256": "2af46e837515848b3cf9dccd1f041c6063661409861ef8396b7db42355ee8f9b"
+    },
+    {
+      "original": "wechatauto/message_content.py",
+      "destination": "backend/src/chatloom/adapters/wechat/v4/message_content.py",
+      "source_sha256": "3f24105cd17985f2f4a9bb0d93617c3555bd637077280b64cfd9ed7be38d56e3",
+      "origin": "本地验证工作区新增文件，非声称来自上游基准提交",
+      "destination_sha256": "736faba6cf8bfb1d118860f80a465b3bd764997921ca467c241c62bda9d5dec3"
+    }
+  ]
+}

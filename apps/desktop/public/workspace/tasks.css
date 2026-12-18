@@ -1,0 +1,12 @@
+/* 来源：已验证工作区 desktop/tasks.css；ChatLoom保留原交互样式，迁移记录见functional-migration清单。 */
+#tasks-page{flex:1;min-width:0;overflow:auto;padding:24px;background:#f6f8fb}#tasks-page[hidden]{display:none}.task-columns{display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,2fr);gap:24px}.task-card{background:white;border:1px solid #e0e5ee;border-radius:12px;padding:16px;margin-bottom:12px}.task-card p{white-space:pre-wrap;color:#64748b}.task-actions{display:flex;gap:6px;flex-wrap:wrap}#task-report{background:white;border-radius:12px;padding:24px;min-width:0}#task-dialog{width:min(850px,90vw);max-height:90vh;overflow:auto;border:0;border-radius:16px;padding:24px}#task-form label{display:flex;flex-direction:column;gap:6px;margin:12px 0}#task-form input,#task-form textarea,#task-form select{padding:8px;border:1px solid #cbd5e1;border-radius:6px}#task-sessions{max-height:190px;overflow:auto;border:1px solid #e2e8f0;padding:8px}#task-sessions label,#task-weekdays label{display:flex;flex-direction:row;align-items:center;margin:6px}.task-fields{display:flex;gap:14px;flex-wrap:wrap}.task-fields label{flex:1;min-width:140px}#task-form-error,#task-status{color:#9a4d16}#task-report .ai-answer{overflow-wrap:anywhere}#task-weekdays{display:flex;gap:12px}#task-weekdays[hidden],#task-form label[hidden]{display:none}
+
+/* 覆盖全局 input 的整行宽度，复选框与名称共享同一行。 */
+#task-form #task-sessions label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;margin:0;padding:9px 8px;border-radius:6px;cursor:pointer}
+#task-form #task-sessions label:hover{background:#edf5ef}
+#task-form #task-sessions input[type=checkbox],#task-form #task-weekdays input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;min-width:16px;margin:0;padding:0;accent-color:#397757}
+#task-sessions label span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5}
+#task-form #task-weekdays label{flex-direction:row;gap:6px;white-space:nowrap}
+#task-weekdays{flex-wrap:wrap}
+
+.task-progress{padding:12px;margin:12px 0;background:#f3f8f4;border:1px solid #dce8df;border-radius:8px;font-size:12px}.task-progress>strong{display:block;color:#385d44;font-size:12px}.task-progress progress{width:100%;height:9px;margin:10px 0 4px;accent-color:#397757}.task-progress p{margin:4px 0;font-size:11px}.task-coverage{border-top:1px solid #dce8df;margin-top:9px;padding-top:7px}.task-progress .task-progress-reason{color:#a15f27;white-space:pre-wrap}.task-budget-note{color:#7b897f}

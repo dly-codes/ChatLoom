@@ -1,0 +1,390 @@
+{
+  "note": "来自本地验证工作区，不声称全部属于上游基准提交。保留原声明及Skills许可证。",
+  "files": [
+    {
+      "source": "wechat_ai/agent.py",
+      "destination": "backend/src/chatloom/ai/agent.py",
+      "source_sha256": "083423736b25327e7a05b8ef8c6424c0f29c11c1f0e9b4cf1e8c99dcdfae9662",
+      "destination_sha256": "c3f4d8c02b499cb6c8fb3333ef4b956135afb180b963746b0cdf5cd4c913c890",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承"
+    },
+    {
+      "source": "wechat_ai/backend.py",
+      "destination": "backend/src/chatloom/ai/backend.py",
+      "source_sha256": "b23eda8989a23bad167df60453200620f756fb8ced7c4f547733f0fc81b0d1e6",
+      "destination_sha256": "9fdd960147a4f8ba939f3f9be6348040c1dec20391eba1ef9a38ee0bf55c7d68",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/balance.py",
+      "destination": "backend/src/chatloom/ai/balance.py",
+      "source_sha256": "19065aac11f91967545d065cbe16c5117a1a7f891c02d43e580d0498d5b907d2",
+      "destination_sha256": "8f3ec9b18c9d2af96a1d0544b8077883519acbeb58c6dc0cce99efe27cdc8ea5",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/briefing.py",
+      "destination": "backend/src/chatloom/ai/briefing.py",
+      "source_sha256": "fce81606bcda415b89a34abcafc6eadc32d35e503049f8e6ebef72cbfdf33122",
+      "destination_sha256": "cff712adeaefc6a825d45c9ab19c43ec5f1702d83feab748b8b2e7aef7ccd3d4",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/DASHBOARD.md",
+      "destination": "backend/src/chatloom/ai/DASHBOARD.md",
+      "source_sha256": "a9c837dc8505d18046e423ac3cb1b32a5ff7c3111052be9702fe7bad612a15e3",
+      "destination_sha256": "791f95997c845b3ab7a2fecb2e70c17de8636ae62bfccfee2f787176c8594101",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新业务数据目录；更新预算配置与连接测试说明"
+    },
+    {
+      "source": "wechat_ai/dashboard.py",
+      "destination": "backend/src/chatloom/ai/dashboard.py",
+      "source_sha256": "cce63c3451a0bb22be7ad545b8c397c571febd04efe81518301b6415d9667f0c",
+      "destination_sha256": "f1721f6fc715f9a7f13db2d07369f8051c06e3b063b74b2d1b1f99d2eb7439bb",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试"
+    },
+    {
+      "source": "wechat_ai/dashboard_store.py",
+      "destination": "backend/src/chatloom/ai/dashboard_store.py",
+      "source_sha256": "3e05ac2328df9be56149784ee951fe94528ed9acf1999627021f171a3ac29b08",
+      "destination_sha256": "3f24334534d9c490fe951ee30a0fa0e079fa137876730ad2ab0671ae948c1a46",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/knowledge.py",
+      "destination": "backend/src/chatloom/ai/knowledge.py",
+      "source_sha256": "31b340f99a019ed567ebc798589ff0055c63f2c9194a294cca45111031639ecd",
+      "destination_sha256": "e2d65fa6100a3b38d2c533571634138a1482fabd655f8fd44c638e8be3ac4532",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/knowledge_tools.py",
+      "destination": "backend/src/chatloom/ai/knowledge_tools.py",
+      "source_sha256": "33cfa5598dc353cf9db50113963d0623c5d8118d0c713647fa3209cc2ae7ccce",
+      "destination_sha256": "71ec6e5b05f9d53205d9dcfd06b417a3acdae4faef5aff6a376b92a0bdb1b32d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/models.py",
+      "destination": "backend/src/chatloom/ai/models.py",
+      "source_sha256": "1c81808f91efe22a65dd42693ec9068279ab16a22601cc32b8ecadc55ee2597c",
+      "destination_sha256": "d80b513a0701ed8c29561b8d62430842485a16e4643edaba3b333ca96328c17b",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/README.md",
+      "destination": "backend/src/chatloom/ai/README.md",
+      "source_sha256": "7c44d0ffdd9c87944ba4f96d0b9261a14cb1d1c09d40c651d1bd732b3bad2e81",
+      "destination_sha256": "c212ed7bd897d0e1710ef913086bb93ae8508068e87d5f8ef29e12c4453b3e92",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新ChatLoom路径、启动步骤与架构说明；更新预算配置与连接测试说明；对话分析记忆、按需证据复用与范围继承；清理已移除文档目录的链接"
+    },
+    {
+      "source": "wechat_ai/repository.py",
+      "destination": "backend/src/chatloom/ai/repository.py",
+      "source_sha256": "3b242caf632701fd497a1af8dc023ad343bb1974deb94c7a7c10683189327701",
+      "destination_sha256": "4b31fb68e32176d349ca033da7717d857dbc2174f200ed0b60ace69f47ff0d95",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验"
+    },
+    {
+      "source": "wechat_ai/service.py",
+      "destination": "backend/src/chatloom/ai/service.py",
+      "source_sha256": "51d30ec1157d8b2a943b68e6b9e408ea10d008855e8c335c8f66749f50dea850",
+      "destination_sha256": "10e3387adce7a927478658dad1d76c95a44bb33829cf0b5199646dd21a06055e",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承"
+    },
+    {
+      "source": "wechat_ai/summary_rules.py",
+      "destination": "backend/src/chatloom/ai/summary_rules.py",
+      "source_sha256": "d49a9bcbf4de0386465cb7b21c86280ab0c5ab45cbe3b50a22486c1073729ff1",
+      "destination_sha256": "36f6d333671214388014f852f209ddb593ddcf15d367107cdf75b4b0976562c7",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/TASKS.md",
+      "destination": "backend/src/chatloom/ai/TASKS.md",
+      "source_sha256": "d5be493893719cc07d35b00cc6835b5533555fd74883f3cec17e035bafbbd6ea",
+      "destination_sha256": "a42c75ae2bd948bd9564662b9fa05c0d8bdc123b60597222cfb5e09fc17c9d85",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新ChatLoom路径、启动步骤与架构说明"
+    },
+    {
+      "source": "wechat_ai/tasks.py",
+      "destination": "backend/src/chatloom/ai/tasks.py",
+      "source_sha256": "12e29f40f6a07e31cd0970f72be7e63905a39e3773e575d6b5e28d8d3afb0920",
+      "destination_sha256": "7e2a62b0e09b337e748f20b09580e099356778cbafaf6d3d7aa685c848b5f991",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/task_models.py",
+      "destination": "backend/src/chatloom/ai/task_models.py",
+      "source_sha256": "7eeb3c0f16cf2a28c5538b78d5c1a2cd2a79274ae97ce7f67513ada01293a891",
+      "destination_sha256": "3bcd0be72ecf98b8d47e5a8c80cb7044d8d8e1b65b3ceff9fff31791a8e9990a",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/task_runner.py",
+      "destination": "backend/src/chatloom/ai/task_runner.py",
+      "source_sha256": "3c14fffbfe5caafa591a49632193e756a1e9be7f986636310a48f1e714e7fd8d",
+      "destination_sha256": "d5f6e0b9bd4869e461412cfc2e0b7fbafdef0704791e0557ae72a66f9fdd136b",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/task_store.py",
+      "destination": "backend/src/chatloom/ai/task_store.py",
+      "source_sha256": "352be39cda55976c3f7746a73b58f405f415b590f4c0d469cf6a178adfc3861c",
+      "destination_sha256": "7ca5b7e068845b7a95166fa5ebfd33738521c40ff802a232513e4ef9025e588e",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/task_tools.py",
+      "destination": "backend/src/chatloom/ai/task_tools.py",
+      "source_sha256": "097d608aa85378c8dde60f2c037156084ce2725e11f2a6dfdfb863ee83c029af",
+      "destination_sha256": "338966189f4451ce0d52c6d5f1d5a1eb23e083d8a3ffa6a6920559dec5958d46",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/tools.py",
+      "destination": "backend/src/chatloom/ai/tools.py",
+      "source_sha256": "7c9d6c44d4d9de6b528e284f1ddc8ef1255766b8287c9a8b93b029894fdc1619",
+      "destination_sha256": "8f83ce8933b175d8eef9a1559d5901410be4c345b6aca8be4968825bc6b4711e",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验"
+    },
+    {
+      "source": "wechat_ai/verify_briefing.py",
+      "destination": "backend/src/chatloom/ai/verify_briefing.py",
+      "source_sha256": "1da6352f8f0fe72e8e9c1f71e352996b58acdd17766753143a200139da8b0c5e",
+      "destination_sha256": "610837f4286f09f5b69a57955657b5510afdcbd19c9db506ce932c7d0302b461",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/verify_knowledge_tracking.py",
+      "destination": "backend/src/chatloom/ai/verify_knowledge_tracking.py",
+      "source_sha256": "16b77ebfc5d11047f85e0498728fcc8862cd1bb071c070142e2748f12eb4f77b",
+      "destination_sha256": "ff7b173e23749dd12c5a303ca47dc5abf489c747245a1e4a6c5190056efc2b0d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/verify_reliability.py",
+      "destination": "backend/src/chatloom/ai/verify_reliability.py",
+      "source_sha256": "56afc86b8854fe921f552a7464d12cf51389bc9e81c4d34bec34b0f463930995",
+      "destination_sha256": "680b9afdef00f04d24336da25d2cb414451fcba658a206e079ca93d98a3bf113",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/__init__.py",
+      "destination": "backend/src/chatloom/ai/__init__.py",
+      "source_sha256": "b305e7c4b13640b4b425518f552931819f1fc3acc0f58a79e360d3eaee1cb063",
+      "destination_sha256": "9ab4cc28c7311b2ac1478574bae5e25d1834b5cfd1b8ae551da887469a0101ad",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/conversation-summary/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/conversation-summary/SKILL.md",
+      "source_sha256": "21fba2b07447d8191cbd620062406f419ed6e0ad0436f9b5d1bc314401d2796d",
+      "destination_sha256": "21fba2b07447d8191cbd620062406f419ed6e0ad0436f9b5d1bc314401d2796d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/cross-chat-analysis/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/cross-chat-analysis/SKILL.md",
+      "source_sha256": "59755f92254c93b7d8a9375cc5ff5e06bbdca9d06b83cd5a0938b2dcad909aca",
+      "destination_sha256": "59755f92254c93b7d8a9375cc5ff5e06bbdca9d06b83cd5a0938b2dcad909aca",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/knowledge-extraction/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/knowledge-extraction/SKILL.md",
+      "source_sha256": "25b7d2f2de3862008a498cdb5518a6d795f30c0a34b82219811b1e2eead11745",
+      "destination_sha256": "25b7d2f2de3862008a498cdb5518a6d795f30c0a34b82219811b1e2eead11745",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/knowledge-recall/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/knowledge-recall/SKILL.md",
+      "source_sha256": "fc0da2c6916b3496a866e8fa4dcd2722baec574cb47af03f99318316ca8f79ac",
+      "destination_sha256": "0768362e05fefd8c1ab2a6ae67441300870703c66b16d8097ac916d50835faeb",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/meeting-summary/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/meeting-summary/SKILL.md",
+      "source_sha256": "02b9dfca59845edfa5a307fbe8097c2464bebc2d2f594ca2992af9a3e09b5c1d",
+      "destination_sha256": "02b9dfca59845edfa5a307fbe8097c2464bebc2d2f594ca2992af9a3e09b5c1d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/message-investigation/SKILL.md",
+      "destination": "backend/src/chatloom/ai/skills/message-investigation/SKILL.md",
+      "source_sha256": "134b16e01e4fd1378888137dc425dc3a2785dd6878e1d7d71fe08d2aefc3ae5d",
+      "destination_sha256": "134b16e01e4fd1378888137dc425dc3a2785dd6878e1d7d71fe08d2aefc3ae5d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/upstream/README.md",
+      "destination": "backend/src/chatloom/ai/skills/upstream/README.md",
+      "source_sha256": "a857ef76cec7464c4c6802c813df41c78c6796ca53f316f444d8fa9b636ed8ec",
+      "destination_sha256": "dd6a8677566f4b905233f7a4ad19b05142bffeac4db3a7085493b795fc976d04",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新ChatLoom路径、启动步骤与架构说明"
+    },
+    {
+      "source": "wechat_ai/skills/upstream/fabric/LICENSE",
+      "destination": "backend/src/chatloom/ai/skills/upstream/fabric/LICENSE",
+      "source_sha256": "42b554b17b8fd7ae4d6bc488f0857ae91d9179f04db3da466c2fc5425686f4f9",
+      "destination_sha256": "42b554b17b8fd7ae4d6bc488f0857ae91d9179f04db3da466c2fc5425686f4f9",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/upstream/fabric/original.md",
+      "destination": "backend/src/chatloom/ai/skills/upstream/fabric/original.md",
+      "source_sha256": "1dfc5719961081cde886470003c544c8397f659978474121b51f4ba87cdc1a09",
+      "destination_sha256": "1dfc5719961081cde886470003c544c8397f659978474121b51f4ba87cdc1a09",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/upstream/pm-skills/LICENSE",
+      "destination": "backend/src/chatloom/ai/skills/upstream/pm-skills/LICENSE",
+      "source_sha256": "a2c922f9b81b4f40347ddfa79c38eda0f1278b5a6d108bd4099b4da254c774ee",
+      "destination_sha256": "a2c922f9b81b4f40347ddfa79c38eda0f1278b5a6d108bd4099b4da254c774ee",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechat_ai/skills/upstream/pm-skills/original.md",
+      "destination": "backend/src/chatloom/ai/skills/upstream/pm-skills/original.md",
+      "source_sha256": "4deabdd7f99c692ee800a80a4eaf6a688fb8873cdaaaea44b7f472499205f8e7",
+      "destination_sha256": "4deabdd7f99c692ee800a80a4eaf6a688fb8873cdaaaea44b7f472499205f8e7",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "wechatauto/media.py",
+      "destination": "backend/src/chatloom/adapters/wechat/v4/media.py",
+      "source_sha256": "2f768e6c993b47a4d9426a00426c96f5c6bd09b2b626dea95cf10ec7051fe287",
+      "destination_sha256": "dc05b8e5733e4f2bbdbf3fddd51faeee4c9331b7446e00ca6b7c18c7f268d377",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/index.html",
+      "destination": "apps/desktop/public/workspace/index.html",
+      "source_sha256": "1814847b50f4bfed2a4b8b02358fdb8e10267e611be8a05b59787864093e4d9e",
+      "destination_sha256": "f681ac9e7c8041691ba0bf188637d08a454d14064756442cf8791e4f81ae2009",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；会话与消息加载反馈，区分连接、读取、空数据及失败状态"
+    },
+    {
+      "source": "desktop/renderer.js",
+      "destination": "apps/desktop/public/workspace/renderer.js",
+      "source_sha256": "d65424e9bfaadef9a078776c320676398b1af80207c3f3e087392923fdb7f913",
+      "destination_sha256": "5f536a45ef5435d9bc2e9df0b79393edca2ae73a65b0bb39beb7c5295c722fa6",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；会话与消息加载反馈，区分连接、读取、空数据及失败状态"
+    },
+    {
+      "source": "desktop/ai_renderer.js",
+      "destination": "apps/desktop/public/workspace/ai_renderer.js",
+      "source_sha256": "ccd0d809023a176c081db47ecdbd883c61a3bede83765902669a0cbbbdf877d2",
+      "destination_sha256": "63f77677f303de15d1cdf65dcef0a71632c3afbc998068c02ffbee3f650bdf71",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；统一设置入口、图标全屏与移除界面许可入口"
+    },
+    {
+      "source": "desktop/dashboard_renderer.js",
+      "destination": "apps/desktop/public/workspace/dashboard_renderer.js",
+      "source_sha256": "86ed959e8a30cac910fdb9f7f39debfdb0c8fa8ebe939f32eec0e57808332401",
+      "destination_sha256": "b1ac22ab89fce859ad5d630efb078bcf0b7eee1893f6d35640a7fffcd113eee2",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口"
+    },
+    {
+      "source": "desktop/tasks_renderer.js",
+      "destination": "apps/desktop/public/workspace/tasks_renderer.js",
+      "source_sha256": "d0838b8d0eda24fec2f4680bf5d4afecb7bb08c6de03c8ff68e581732b79efc8",
+      "destination_sha256": "76f501cd6be7844335d33d665768c7492f7a4762a442af7c794aa0876c372dff",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/briefing_renderer.js",
+      "destination": "apps/desktop/public/workspace/briefing_renderer.js",
+      "source_sha256": "45506680f088741dce44119242399b98ed2f909bba9cb6c6c64f571cb63baa23",
+      "destination_sha256": "6b628bea1ca598f596597b58b7192c88c2cc8b7094fe3ad70c4ef087c78dee19",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/knowledge_renderer.js",
+      "destination": "apps/desktop/public/workspace/knowledge_renderer.js",
+      "source_sha256": "df96c9f8fe4ce475382c4367099b9aa827f5991aa3222f7d427f480f01b0eee5",
+      "destination_sha256": "5aff0799abba918d6b2259f2ddaf32cfc686a642592bb2469f316174f7c17d18",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/styles.css",
+      "destination": "apps/desktop/public/workspace/styles.css",
+      "source_sha256": "944c2d4f5f81fba6cb8e84d8855506a9258a15ad97d93e49dc99fd3bc0a2641b",
+      "destination_sha256": "4e7cae1acb2031e3d596f11fea129910774dc5191659030f2ab58a6e9bd77177",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；会话与消息加载反馈，区分连接、读取、空数据及失败状态"
+    },
+    {
+      "source": "desktop/ai.css",
+      "destination": "apps/desktop/public/workspace/ai.css",
+      "source_sha256": "8c2931adbfdeeecf20822aaa8c673eb854796f79e80520361b5c447bca478142",
+      "destination_sha256": "17baf3e3c1f50b908106ce4a71a2a9a4676936080e5ff9fb814749023a42ebf2",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动"
+    },
+    {
+      "source": "desktop/dashboard.css",
+      "destination": "apps/desktop/public/workspace/dashboard.css",
+      "source_sha256": "526200ef07dfa3094a0510c58109471d2490fcaf802557c831a0f2ab7baf3ef5",
+      "destination_sha256": "18c3a83a7a568bb7e5e1169db1418164ed4611b1dcc77bf454ca936bccb19b59",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/tasks.css",
+      "destination": "apps/desktop/public/workspace/tasks.css",
+      "source_sha256": "68135ee490adca04b4d2a316d435316c5e964903007a0cd82d18e9c6e25c4055",
+      "destination_sha256": "363277b5c49475494b692e0611ef21d41761fc479a8e7ebfd66d7918f26f62c6",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/briefing.css",
+      "destination": "apps/desktop/public/workspace/briefing.css",
+      "source_sha256": "b35495a55cd5cd462058e0e67cad72ba1a8d481a604a4a13092b54d1d2d876fb",
+      "destination_sha256": "1e64349fff1ff332a14beb9227f2212ffeab6e735efda40758627982eed40d01",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/knowledge.css",
+      "destination": "apps/desktop/public/workspace/knowledge.css",
+      "source_sha256": "2edc9f138705c819fe03a3a55590980bdf43b18026a45b47bba2bee82ceead8c",
+      "destination_sha256": "9579b32fe0eeceb04595b8a2e20e3086dac6beaf85cab8cd63e1b5d55d11bf2d",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/preload.js",
+      "destination": "apps/desktop/electron/preload.cjs",
+      "source_sha256": "3f7c7d5cb942dc66913bad601293c5371908887e4536930a2ef2349d3f88acca",
+      "destination_sha256": "832ccfdf405f0257fa8751c09b329fa12b4c4cc6f4af8816b1a652d0ca918054",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试"
+    },
+    {
+      "source": "desktop/media_protocol.js",
+      "destination": "apps/desktop/electron/media_protocol.cjs",
+      "source_sha256": "c94d25f7d4e792ec5d3ab0bba1eea7e303240aec2e3983e8b2a665b9f7e0839a",
+      "destination_sha256": "ed024238f46aef09eaf70b9594c5b94e599f7128e9118cc84a7eb9fa97b363e2",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+    },
+    {
+      "source": "desktop/backend.py",
+      "destination": "backend/src/chatloom/application/conversations.py",
+      "source_sha256": "b8ce2b0575b479702de3ab3b29740f16209b1a37da313fa753aa562f7b4eba1c",
+      "changes": "摘取原读取应用服务，SQL移入版本适配层",
+      "destination_sha256": "04742a64dcee013308cd9622a0ec55de4fa81ddc413df198e32d430baf05f01f"
+    },
+    {
+      "source": "desktop/account_detection.py",
+      "destination": "backend/src/chatloom/adapters/wechat/gateway.py",
+      "source_sha256": "4fc5b301bc8d9094d36c4da39bd4317126733550f5e8d1d3df90c2a404436521",
+      "changes": "按原进程句柄与密钥校验识别在线账号，增加版本入口",
+      "destination_sha256": "3f62a567f61668d5e9bac1f9de270e6d88c4e9dea907d741c7e2469bba7f6da7"
+    },
+    {
+      "source": "desktop/main.js",
+      "destination": "apps/desktop/electron/main.cjs",
+      "source_sha256": "f034893a0a9046e718264f4335a3ded65cef7ca8522688c4acf8a09b26240489",
+      "changes": "沿用经过验证的IPC、媒体与托盘功能，改接本地API",
+      "destination_sha256": "55cc049629ca165690046352e9260e8ee8ac2b27196689eac108bf25c856759f"
+    }
+  ]
+}

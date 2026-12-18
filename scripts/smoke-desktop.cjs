@@ -1,0 +1,17 @@
+// 完整工作台真实Electron与本地后端验证，不调用模型，不读取个人账号。
+const {app,dialog}=require('electron');const fs=require('node:fs');const os=require('node:os');const path=require('node:path');
+process.env.CHATLOOM_SMOKE='1';const data=fs.mkdtempSync(path.join(os.tmpdir(),'chatloom-direct-data-'));process.env.CHATLOOM_DATA_DIR=data;
+app.setPath('userData',fs.mkdtempSync(path.join(os.tmpdir(),'chatloom-direct-ui-')));process.argv.push('--demo');let done=false;
+function finish(code){if(done)return;done=true;app.once('will-quit',()=>app.exit(code));app.quit();}
+dialog.showErrorBox=(title,message)=>{console.error(title+': '+message);finish(1);};setTimeout(()=>{if(!done){console.error('Workspace smoke timeout');finish(1);}},90000).unref();
+app.on('browser-window-created',(_event,win)=>{win.webContents.once('did-finish-load',async()=>{try{
+ const end=Date.now()+20000;let frame;
+ while(Date.now()<end){frame=win.webContents.mainFrame.frames.find(f=>f.url.includes('/workspace/index.html'));if(frame)break;await new Promise(r=>setTimeout(r,100));}
+ if(!frame)throw Error('Workspace frame not created');const evaluate=code=>frame.executeJavaScript(code);
+win.webContents.on('console-message',(_event,details)=>{if(details.level==='error')console.error(details.message);});
+ async function wait(code){const until=Date.now()+30000;while(Date.now()<until){try{if(await evaluate(code))return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error('Timed out: '+code);}
+ await wait("typeof connected!=='undefined'&&connected&&sessions.length===3&&typeof reloadTasks==='function'&&typeof reloadKnowledge==='function'");
+ await evaluate("$('nav-chats').click();document.querySelector('.session').click()");await wait("document.querySelectorAll('.message').length===36");
+ console.log(await evaluate(`(async()=>{for(const id of ['nav-home','nav-chats','nav-dashboard','nav-tasks','nav-knowledge','ai-history','ai-scope-details','topic-create'])if(!$(id))throw Error('Missing feature '+id);const rows=await window.wechat.messages(sessions[0].username,0);const row=rows.messages[0];await openCitation({account:connectedAccount,username:sessions[0].username,shard:row.shard,local_id:row.local_id});if(!document.querySelector('.citation-target'))throw Error('Context anchor missing');$('nav-tasks').click();await reloadTasks();$('topic-create').click();if($('task-mode').value!=='topic')throw Error('Topic mode missing');$('task-topic').value='本地模型';taskState.selected.add(sessions[0].username);await $('task-form').onsubmit({preventDefault(){}});if($('task-dialog').open)throw Error($('task-form-error').textContent);await openKnowledgeEditor({kind:'message',username:sessions[0].username,shard:row.shard,local_id:row.local_id});$('knowledge-edit-note').value='演示收藏备注';await $('knowledge-edit-form').onsubmit({preventDefault(){}});if($('knowledge-edit-dialog').open)throw Error($('knowledge-edit-error').textContent);showWorkspace('knowledge');await reloadKnowledge();if(!$('knowledge-list').textContent)throw Error('Collection missing');showWorkspace('home');await reloadHome();showWorkspace('chats');return 'PASS: direct reading, context, full feature navigation, topic creation, collection and home; no paid model request';})()`));
+ if(fs.existsSync(path.join(data,'accounts'))||fs.existsSync(path.join(data,'messages.sqlite')))throw Error('Unexpected message mirror');console.log('PASS: no message mirror created');finish(0);
+ }catch(error){console.error(error);finish(1);}});});require('../apps/desktop/electron/main.cjs');

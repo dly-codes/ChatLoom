@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data: wechat-media:; media-src wechat-media:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聊知 · ChatLoom</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ai.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="tasks.css">
+  <link rel="stylesheet" href="briefing.css">
+  <link rel="stylesheet" href="knowledge.css">
+</head>
+<body>
+  <aside class="rail"><div class="logo">聊</div><button id="nav-home" class="rail-nav">首页<span id="home-badge" hidden></span></button><button id="nav-chats" class="rail-nav active">会话</button><button id="nav-dashboard" class="rail-nav">看板</button><button id="nav-tasks" class="rail-nav">任务</button><button id="nav-knowledge" class="rail-nav">收藏</button><div class="rail-bottom"><button id="connection-open" class="rail-connection" title="设置：模型、余额与微信连接" aria-label="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 3-.7 2.2-2 .9L4 5.5l-2 3.4 1.6 1.8v2.6L2 15.1l2 3.4 2.3-.6 2 .9L9 21h4l.7-2.2 2-.9 2.3.6 2-3.4-1.6-1.8v-2.6L20 8.9l-2-3.4-2.3.6-2-.9L13 3Z"/><circle cx="11" cy="12" r="3"/></svg><span>设置</span><span class="connection-dot" aria-hidden="true"></span></button><div class="local">本地<br>阅读</div></div></aside>
+  <section id="home-page" hidden aria-label="今日简报">
+    <header class="home-header"><div><span class="dashboard-eyebrow">把值得看的内容放在一起</span><h1>今日简报</h1><p id="home-date"></p></div><div class="home-header-actions"><select id="home-range" aria-label="简报生成时间"><option value="today">今天生成</option><option value="7">最近 7 天生成</option></select><button id="home-refresh">刷新简报</button></div></header>
+    <div class="home-body"><div id="home-stats" class="home-stats"></div><div class="home-toolbar"><div id="home-tabs" role="group" aria-label="简报类型"><button data-kind="all" aria-pressed="true">全部</button><button data-kind="task">任务报告</button><button data-kind="highlight">群聊重点</button><button data-kind="knowledge">知识线索</button></div><label class="check-label"><input id="home-unread" type="checkbox">只看未读</label><input id="home-search" type="search" placeholder="搜索标题、群名或摘要" aria-label="搜索简报"></div>
+    <p id="home-status" role="status">连接微信账号后查看已有简报</p><p class="home-note">这里只汇集已有分析结果，打开和刷新不会调用模型。日期筛选指结果生成时间，实际消息范围以每条简报为准。</p>
+    <div id="home-content"></div><div class="home-footer"><button id="home-tasks">管理自动任务</button><button id="home-dashboard">前往群聊看板</button></div></div>
+  </section>
+  <dialog id="home-report-dialog"><header class="connection-dialog-header"><div><h2 id="home-report-title">任务报告</h2><p id="home-report-meta"></p></div><button id="home-report-close">关闭</button></header><div id="home-report-body"></div><footer id="home-report-actions"></footer></dialog>
+  <aside id="session-sidebar" class="sidebar">
+    <header><h1>我的会话 <span id="count">…</span></h1><p>留住每一次有意义的交流</p></header>
+    <div class="search-row"><input id="search" placeholder="搜索会话名称或微信 ID" aria-label="搜索会话"><button id="refresh" disabled title="刷新会话">刷新</button></div>
+    <nav id="sessions" aria-label="会话列表" aria-busy="true"><div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>正在加载会话列表…</strong><p>正在检测本机微信账号，请稍候</p></div></nav>
+    <footer id="status" role="status">正在发现本地账号…</footer>
+  </aside>
+  <main id="chat-main">
+    <header class="chat-header"><div><h2 id="chat-title">会话详情</h2><p id="chat-id">选择左侧会话，查看本地聊天记录</p></div><div class="chat-header-actions"><button id="follow-current" hidden>关注到看板</button><button id="toggle-ai" aria-expanded="true">AI 助手</button></div></header>
+    <div id="error" role="alert" hidden></div>
+    <section id="conversation" aria-label="聊天记录"><div class="empty"><div class="empty-icon">☏</div><h2>从一段对话开始</h2><p>选择左侧的联系人或群聊<br>在这里回顾你的聊天记录</p></div></section>
+    <footer class="chat-footer">本地聊天记录 · 点击图片或视频卡片可加载本机媒体</footer>
+  </main>
+  <section id="dashboard-page" hidden aria-label="群聊看板">
+    <header class="dashboard-header"><div><span class="dashboard-eyebrow">从群聊中发现有价值的信息</span><h1>群聊看板</h1></div><div class="dashboard-controls"><select id="dashboard-time" aria-label="看板时间"><option value="today">今天</option><option value="yesterday">昨天</option><option value="7">最近 7 天</option><option value="custom">自定义</option></select><button id="dashboard-manage">管理关注群</button><button id="dashboard-generate" class="primary" disabled>更新分析</button><button id="dashboard-resume" hidden>继续分析</button><button id="dashboard-cancel" hidden>停止</button></div></header>
+    <div id="dashboard-dates" hidden><label>开始<input id="dashboard-start" type="date"></label><label>结束<input id="dashboard-end" type="date"></label></div>
+    <div id="dashboard-status" role="status">连接微信后，选择要关注的群聊</div>
+    <div class="dashboard-body">
+      <section id="dashboard-empty" class="dashboard-empty"><div class="dashboard-symbol">◎</div><h2>把值得看的内容留下来</h2><p>先选择几个关注群，再生成重点简报与知识线索。<br>关注清单会长期保存，不会默认分析全部群聊。</p><button id="dashboard-choose" class="primary">选择关注群</button></section>
+      <section id="dashboard-results" hidden>
+        <div id="dashboard-coverage" class="dashboard-coverage"></div>
+        <div class="dashboard-view-bar"><div class="dashboard-tabs" role="tablist"><button id="dashboard-tab-highlights" role="tab" aria-selected="true">重点简报</button><button id="dashboard-tab-knowledge" role="tab" aria-selected="false">知识线索</button></div><select id="dashboard-category" aria-label="知识分类" hidden><option value="全部">全部</option><option>教程</option><option>工具</option><option>经验</option><option>资源</option><option>观点</option></select></div>
+        <p class="dashboard-group-hint">按群分组，群内按主题整理；点击群名可折叠，每群默认展示 3 项。</p>
+        <div id="dashboard-grouped-content"></div>
+        <div class="dashboard-section-header"><div><h2>群聊概览</h2><p>已分析范围和仍待处理的消息</p></div></div><div id="dashboard-groups" class="dashboard-group-list"></div>
+        <div class="dashboard-footer"><button id="dashboard-monitor-toggle">查看分析监控</button><span>仅手动更新时分析 · 图片、语音内容尚未识别</span></div><section id="dashboard-monitor" hidden></section>
+      </section>
+    </div>
+  </section>
+  <section id="tasks-page" hidden aria-label="自动任务">
+    <header class="dashboard-header"><div><h1>自动任务</h1><p>让重点和线索按时整理</p></div><div class="task-actions"><button id="topic-create">新建话题追踪</button><button id="task-create" class="primary">新建任务</button></div></header>
+    <p class="dashboard-note">客户端运行或驻留托盘时执行；休眠期间不能运行，恢复后只补最近一期。关闭窗口会驻留托盘，右键托盘可彻底退出。</p>
+    <p id="task-status" role="status">连接账号后查看任务</p>
+    <div class="task-columns"><div><h2>我的任务</h2><div id="task-list"></div><h2>最近执行（最多 100 次）</h2><div id="task-history"></div></div><section id="task-report"><p>选择执行记录查看报告</p></section></div>
+  </section>
+  <dialog id="task-dialog"><form id="task-form"><header class="connection-dialog-header"><h2 id="task-dialog-title">新建自动任务</h2><button id="task-close" type="button">取消</button></header>
+    <label>快捷模板<select id="task-template"><option value="">自定义分析</option><option value="summary">群聊重点简报</option><option value="knowledge">知识线索挖掘</option><option value="followup">待办与风险追踪</option><option value="topic">持续追踪话题</option></select></label>
+    <label>任务类型<select id="task-mode"><option value="analysis">常规分析</option><option value="topic">话题追踪（对比上一期）</option></select></label><label id="task-topic-label" hidden>追踪话题<input id="task-topic" maxlength="200" placeholder="例如：本地部署大模型、项目交付风险"></label>
+    <label>名称<input id="task-name" required maxlength="100"></label><label>分析目标<textarea id="task-prompt" rows="4" required maxlength="6000"></textarea></label>
+    <label>选择会话（可多选，最多 50 个）<input id="task-search" type="search" placeholder="搜索会话"></label><div id="task-sessions"></div>
+    <div class="task-fields"><label>执行计划<select id="task-kind"><option value="daily">每天</option><option value="weekly">每周</option><option value="interval">固定间隔</option><option value="once">仅一次</option></select></label><label id="task-clock-label">执行时刻<input id="task-clock" type="time" value="21:00"></label><label id="task-interval-label" hidden>间隔（分钟）<input id="task-interval" type="number" min="5" max="10080" value="60"></label><label id="task-once-label" hidden>执行日期与时刻<input id="task-once" type="datetime-local"></label><label>固定时区 UTC 偏移（分钟）<input id="task-zone" type="number" min="-720" max="840" value="480"></label></div>
+    <fieldset id="task-weekdays" hidden><legend>每周执行日</legend></fieldset>
+    <label>消息范围<select id="task-window"><option value="today">执行当天至执行时刻</option><option value="yesterday">昨天全天</option><option value="last_24h">执行前 24 小时</option><option value="since_success">上次成功后新增消息（首次从创建时起）</option><option value="this_week">本周至执行时刻</option><option value="last_week">上周全天</option><option value="last_7d">执行前 7 天</option></select></label>
+    <div class="task-fields"><label>单次 Token 上限<input id="task-tokens" type="number" min="5000" max="400000" value="120000" required></label><label>单次模型请求上限<input id="task-requests" type="number" min="3" max="80" value="20" required></label><label>月度 Token 上限（0 不限）<input id="task-monthly" type="number" min="0" max="20000000" value="2000000" required></label></div>
+    <p>所选聊天内容会发送至已配置的模型服务。多群建议使用新增消息范围，减少重复读取。达到限制时保留部分结果，报告标明状态。</p><p id="task-form-error" role="alert"></p><button type="submit" class="primary">保存任务</button>
+  </form></dialog>
+  <section id="knowledge-page" hidden aria-label="知识收藏"><header class="dashboard-header"><div><span class="dashboard-eyebrow">把值得留下的内容变成自己的积累</span><h1>知识收藏</h1></div><button id="knowledge-refresh">刷新收藏</button></header><div class="knowledge-body"><div class="knowledge-toolbar"><input id="knowledge-search" type="search" placeholder="搜索标题、正文、标签或备注" aria-label="搜索收藏"><select id="knowledge-tag" aria-label="收藏标签"><option value="">全部标签</option></select></div><p id="knowledge-status" role="status">连接账号后查看收藏</p><div class="knowledge-columns"><div id="knowledge-list"></div><section id="knowledge-detail"><p>从 AI 回答、聊天原文、看板或任务报告中收藏内容。</p></section></div></div></section>
+  <dialog id="knowledge-edit-dialog"><form id="knowledge-edit-form"><header class="connection-dialog-header"><h2 id="knowledge-edit-heading">收藏到知识库</h2><button id="knowledge-edit-close" type="button">取消</button></header><label>标题<input id="knowledge-edit-title" maxlength="200" required></label><label>标签（用逗号分隔）<input id="knowledge-edit-tags" placeholder="例如：部署,经验,待验证"></label><label>我的备注<textarea id="knowledge-edit-note" rows="4" maxlength="6000" placeholder="记录为什么收藏、适用场景或自己的判断"></textarea></label><p>收藏将保留当前来源快照与原文引用，保存和搜索不会调用模型。</p><p id="knowledge-edit-error" role="alert"></p><button id="knowledge-edit-save" class="primary" type="submit">保存收藏</button></form></dialog>
+  <aside id="ai-panel" class="ai-panel" aria-label="AI 分析助手">
+    <header class="ai-header"><div><h2>AI 对话分析</h2><p>从聊天记录中找到线索与答案</p></div><div class="ai-header-actions"><button id="ai-expand" class="icon-button" aria-label="全屏" aria-pressed="false" title="全屏（Esc 返回）"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button></div></header>
+    <div class="ai-history-row"><button id="ai-history" class="ai-history-trigger" aria-expanded="false" aria-controls="ai-history-list-panel"><span id="ai-current-title">新对话</span><span class="ai-history-chevron">⌄</span></button><button id="ai-rename" disabled>改名</button><button id="ai-new">新对话</button></div>
+    <section id="ai-history-list-panel" hidden aria-label="AI 对话列表"><input id="ai-history-search" type="search" placeholder="搜索 AI 对话" aria-label="搜索 AI 对话"><div id="ai-history-list"></div></section>
+    <details id="ai-scope-details" class="ai-scope"><summary><span>分析范围</span><span id="ai-scope-summary">未选择聊天 · 最近 30 天</span></summary><div class="ai-scope-content">
+      <div class="ai-scope-title"><span>分析范围</span><div class="ai-scope-actions"><button id="ai-choose-chats" type="button" aria-expanded="false" aria-controls="ai-chat-picker">选择聊天</button><label class="check-label"><input type="checkbox" id="ai-all">全部聊天</label></div></div>
+      <section id="ai-chat-picker" hidden aria-label="选择分析聊天"><input id="ai-chat-search" type="search" placeholder="搜索聊天名称或微信 ID" aria-label="搜索聊天"><div class="ai-chat-picker-toolbar"><span id="ai-chat-count"></span><button id="ai-chat-clear" type="button">清空选择</button><button id="ai-chat-done" type="button">完成</button></div><div id="ai-chat-options"></div></section>
+      <div id="ai-selection">在左侧勾选要分析的会话</div>
+      <p class="ai-time-hint">默认参考时间 · 问题中指定时间时优先采用问题时间</p>
+      <div class="ai-options"><select id="ai-time" aria-label="默认参考时间范围"><option value="7">最近 7 天</option><option value="30" selected>最近 30 天</option><option value="all">全部时间</option><option value="custom">自定义时间</option></select><select id="ai-skill" aria-label="分析技能"><option value="conversation-summary">会话总结</option><option value="meeting-summary">讨论纪要</option><option value="knowledge-extraction">知识提炼</option><option value="cross-chat-analysis">跨会话分析</option><option value="message-investigation">消息溯源</option><option value="knowledge-recall">收藏检索</option></select></div>
+      <div id="ai-custom-time" hidden><label>开始<input id="ai-start" type="date"></label><label>结束<input id="ai-end" type="date"></label></div>
+    </div>
+    </details>
+    <div id="ai-feedback" role="status">连接微信账号后开始分析</div>
+    <section id="ai-messages" aria-label="AI 聊天记录"><div class="ai-welcome"><h3>让对话变成清晰的结论</h3><p>勾选会话，试试问：<br>「总结最近的讨论和待办」<br>「这几个群对交付时间有何分歧？」</p></div></section>
+    <form id="ai-composer"><textarea id="ai-question" rows="3" placeholder="基于所选会话提问…" aria-label="向 AI 提问" maxlength="20000"></textarea><div><span>回答可引用原始消息</span><button id="ai-stop" type="button" hidden>停止</button><button id="ai-send" type="submit" disabled>发送</button></div></form>
+  </aside>
+  <dialog id="connection-dialog" class="settings-dialog" aria-labelledby="connection-title">
+    <header class="connection-dialog-header"><div><h2 id="connection-title">设置</h2><p>管理模型、用量预算与本机账号</p></div><button id="connection-close" class="icon-button" aria-label="关闭设置" title="关闭设置"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="settings-tabs" role="tablist" aria-label="设置分类">
+      <button id="settings-model-tab" role="tab" aria-selected="true" aria-controls="settings-model-panel" data-settings-section="model">模型与预算</button>
+      <button id="settings-balance-tab" role="tab" aria-selected="false" aria-controls="settings-balance-panel" data-settings-section="balance" tabindex="-1">API 余额</button>
+      <button id="settings-connection-tab" role="tab" aria-selected="false" aria-controls="settings-connection-panel" data-settings-section="connection" tabindex="-1">微信连接</button>
+    </div>
+    <div class="settings-content">
+      <section id="settings-model-panel" role="tabpanel" aria-labelledby="settings-model-tab">    <form id="ai-settings">
+      <label>模型名称<input id="ai-model" placeholder="gpt-4.1-mini" required></label>
+      <label>API 地址<input id="ai-base-url" type="url" placeholder="https://api.openai.com/v1" required></label>
+      <label>API Key<input id="ai-api-key" type="password" autocomplete="off" placeholder="留空保留已保存的密钥"></label>
+      <label class="check-label"><input id="ai-clear-key" type="checkbox">清除已保存的密钥</label>
+      <p>使用云端模型时，问题和工具查询到的聊天内容会发送到配置的模型服务。</p>
+      <fieldset><legend>分析预算（每轮累计）</legend>
+      <label>问答最大模型请求次数<input id="ai-request-limit" type="number" min="1" max="1000" value="20" required></label>
+      <label>问答最大 Token<input id="ai-token-limit" type="number" min="1000" max="10000000" value="120000" required></label>
+      <label>问答最大工具调用次数<input id="ai-tool-limit" type="number" min="1" max="5000" value="40" required></label>
+      <label>看板最大模型请求次数<input id="ai-dashboard-request-limit" type="number" min="1" max="1000" value="80" required></label>
+      <label>看板最大 Token<input id="ai-dashboard-token-limit" type="number" min="1000" max="10000000" value="400000" required></label>
+      <p>保存后对新问答和下一轮看板分析生效。定时任务在任务内独立设置。Token 为累计输入与输出用量，不是模型上下文长度；最后一次请求可能超过预算。</p>
+      </fieldset>
+      <button id="ai-test-connection" type="button">测试连接</button><span id="ai-test-result" role="status" aria-live="polite"></span>
+      <p>使用当前填写的配置发送最小模型请求，不保存配置、不发送聊天内容，可能产生少量费用。API Key 留空则使用已保存密钥。</p>
+      <button id="ai-save-settings" type="submit">保存配置</button><span id="ai-key-status"></span>
+    </form></section>
+      <section id="settings-balance-panel" role="tabpanel" aria-labelledby="settings-balance-tab" hidden><p>按已保存的模型服务和密钥查询；修改配置后请先保存。</p><div id="ai-balance-result" role="status">尚未查询</div><button id="ai-balance-refresh">刷新余额</button></section>
+      <section id="settings-connection-panel" role="tabpanel" aria-labelledby="settings-connection-tab" hidden>    <p class="connection-dialog-note">启动时自动连接。需要切换账号或重新连接时，可在这里操作。</p>
+    <div class="connection"><label for="account">微信账号</label><div class="account-row"><select id="account" aria-label="选择微信账号"></select><button id="connect">连接</button></div><div id="identity">请选择账号并连接</div></div></section>
+    </div>
+  </dialog>
+  <dialog id="dashboard-follow-dialog" aria-labelledby="dashboard-follow-title">
+    <header class="connection-dialog-header"><div><h2 id="dashboard-follow-title">管理关注群</h2><p>建议先选择约 5 个群，随时可以调整</p></div><button id="dashboard-follow-close">取消</button></header>
+    <div class="dashboard-follow-tools"><input id="dashboard-follow-search" placeholder="搜索群名称或群 ID" aria-label="搜索关注群"><button id="dashboard-import-selected">加入 AI 已选群</button></div>
+    <div id="dashboard-follow-list"></div><footer class="dashboard-follow-footer"><span id="dashboard-follow-count">已选 0 个群</span><button id="dashboard-follow-save" class="primary">保存关注</button></footer>
+  </dialog>
+  <dialog id="ai-rename-dialog" aria-labelledby="ai-rename-title"><form id="ai-rename-form"><header class="connection-dialog-header"><h2 id="ai-rename-title">修改对话名称</h2></header><label for="ai-rename-input">对话名称</label><input id="ai-rename-input" maxlength="100" required autocomplete="off"><p id="ai-rename-error" role="alert"></p><div class="ai-rename-actions"><button id="ai-rename-cancel" type="button">取消</button><button id="ai-rename-save" type="submit" class="primary">保存</button></div></form></dialog>
+  <script src="bridge.js"></script>
+  <script src="renderer.js"></script>
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="ai_renderer.js"></script>
+  <script src="dashboard_renderer.js"></script>
+  <script src="tasks_renderer.js"></script>
+  <script src="briefing_renderer.js"></script>
+  <script src="knowledge_renderer.js"></script>
+</body>
+</html>
