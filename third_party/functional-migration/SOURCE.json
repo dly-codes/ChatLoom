@@ -383,8 +383,8 @@
       "source": "desktop/main.js",
       "destination": "apps/desktop/electron/main.cjs",
       "source_sha256": "f034893a0a9046e718264f4335a3ded65cef7ca8522688c4acf8a09b26240489",
-      "changes": "沿用经过验证的IPC、媒体与托盘功能，改接本地API",
-      "destination_sha256": "55cc049629ca165690046352e9260e8ee8ac2b27196689eac108bf25c856759f"
+      "changes": "沿用经过验证的IPC、媒体与托盘功能，改接本地API；Windows安装版使用独立后端并隔离开发机Python环境，启动时限与离线测试适配",
+      "destination_sha256": "ad0d139891f4501fbe75363df3590065c8e9cd8015ff85cd85991853f1c81692"
     },
     {
       "source": "wechat_ai/task_runner.py",

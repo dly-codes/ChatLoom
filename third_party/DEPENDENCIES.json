@@ -2,6 +2,15 @@
   "note": "许可证元数据清单不是对各依赖许可文本的替代；构建发行包必须随包包含对应LICENSE/NOTICE及Electron/Chromium许可文件。",
   "python": [
     {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "license_expression": null,
+      "license_summary": "MIT",
+      "license_files": [
+        "altgraph-0.17.5.dist-info/LICENSE"
+      ]
+    },
+    {
       "name": "annotated-doc",
       "version": "0.0.7",
       "license_expression": "MIT",
@@ -236,6 +245,15 @@
       ]
     },
     {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "license_expression": null,
+      "license_summary": "MIT",
+      "license_files": [
+        "pefile-2024.8.26.dist-info/LICENSE"
+      ]
+    },
+    {
       "name": "pillow",
       "version": "13.0.0",
       "license_expression": "MIT-CMU",
@@ -327,6 +345,24 @@
       ]
     },
     {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "license_expression": null,
+      "license_summary": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "license_files": [
+        "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt"
+      ]
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "license_expression": null,
+      "license_summary": "",
+      "license_files": [
+        "pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
       "name": "pytest",
       "version": "9.2.0",
       "license_expression": "MIT",
@@ -358,6 +394,15 @@
         "win32comext/License.txt",
         "win32comext/mapi/MAPIStubLibrary-License.txt",
         "win32comext/mapi/NOTICE.md"
+      ]
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "license_expression": null,
+      "license_summary": "BSD-3-Clause",
+      "license_files": [
+        "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt"
       ]
     },
     {
@@ -516,16 +561,118 @@
       "path": "apps/desktop/node_modules/@electron-internal/extract-zip"
     },
     {
+      "name": "@electron/asar",
+      "version": "3.4.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/asar"
+    },
+    {
+      "name": "@electron/fuses",
+      "version": "1.8.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/fuses"
+    },
+    {
       "name": "@electron/get",
       "version": "5.1.1",
       "license": "MIT",
       "path": "apps/desktop/node_modules/@electron/get"
     },
     {
+      "name": "@electron/get",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/@electron/get"
+    },
+    {
+      "name": "@electron/notarize",
+      "version": "2.5.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/notarize"
+    },
+    {
+      "name": "@electron/osx-sign",
+      "version": "1.3.3",
+      "license": "BSD-2-Clause",
+      "path": "apps/desktop/node_modules/@electron/osx-sign"
+    },
+    {
+      "name": "@electron/rebuild",
+      "version": "4.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/rebuild"
+    },
+    {
+      "name": "@electron/universal",
+      "version": "2.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/universal"
+    },
+    {
+      "name": "@electron/windows-sign",
+      "version": "1.2.2",
+      "license": "BSD-2-Clause",
+      "path": "apps/desktop/node_modules/@electron/windows-sign"
+    },
+    {
       "name": "@esbuild/win32-x64",
       "version": "0.28.2",
       "license": "MIT",
       "path": "apps/desktop/node_modules/@esbuild/win32-x64"
+    },
+    {
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/@isaacs/fs-minipass"
+    },
+    {
+      "name": "@malept/cross-spawn-promise",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "path": "apps/desktop/node_modules/@malept/cross-spawn-promise"
+    },
+    {
+      "name": "@malept/flatpak-bundler",
+      "version": "0.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@malept/flatpak-bundler"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@noble/hashes"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/pkijs/node_modules/@noble/hashes"
+    },
+    {
+      "name": "@peculiar/asn1-schema",
+      "version": "2.11.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@peculiar/asn1-schema"
+    },
+    {
+      "name": "@peculiar/json-schema",
+      "version": "1.1.12",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@peculiar/json-schema"
+    },
+    {
+      "name": "@peculiar/utils",
+      "version": "2.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@peculiar/utils"
+    },
+    {
+      "name": "@peculiar/webcrypto",
+      "version": "1.7.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@peculiar/webcrypto"
     },
     {
       "name": "@rollup/rollup-win32-x64-gnu",
@@ -540,10 +687,58 @@
       "path": "apps/desktop/node_modules/@rollup/rollup-win32-x64-msvc"
     },
     {
+      "name": "@sindresorhus/is",
+      "version": "4.6.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@sindresorhus/is"
+    },
+    {
+      "name": "@szmarczak/http-timer",
+      "version": "4.0.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@szmarczak/http-timer"
+    },
+    {
+      "name": "@types/cacheable-request",
+      "version": "6.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/cacheable-request"
+    },
+    {
+      "name": "@types/debug",
+      "version": "4.1.13",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/debug"
+    },
+    {
       "name": "@types/estree",
       "version": "1.0.11",
       "license": "MIT",
       "path": "apps/desktop/node_modules/@types/estree"
+    },
+    {
+      "name": "@types/fs-extra",
+      "version": "9.0.13",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/fs-extra"
+    },
+    {
+      "name": "@types/http-cache-semantics",
+      "version": "4.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/http-cache-semantics"
+    },
+    {
+      "name": "@types/keyv",
+      "version": "3.1.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/keyv"
+    },
+    {
+      "name": "@types/ms",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/ms"
     },
     {
       "name": "@types/node",
@@ -564,10 +759,340 @@
       "path": "apps/desktop/node_modules/@types/react-dom"
     },
     {
+      "name": "@types/responselike",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@types/responselike"
+    },
+    {
       "name": "@types/trusted-types",
       "version": "2.0.7",
       "license": "MIT",
       "path": "apps/desktop/node_modules/@types/trusted-types"
+    },
+    {
+      "name": "@xmldom/xmldom",
+      "version": "0.8.15",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@xmldom/xmldom"
+    },
+    {
+      "name": "abbrev",
+      "version": "4.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/abbrev"
+    },
+    {
+      "name": "agent-base",
+      "version": "7.1.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/agent-base"
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/ajv"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "5.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/ansi-regex"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/ansi-styles"
+    },
+    {
+      "name": "app-builder-lib",
+      "version": "26.18.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib"
+    },
+    {
+      "name": "argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0",
+      "path": "apps/desktop/node_modules/argparse"
+    },
+    {
+      "name": "asn1js",
+      "version": "3.1.0",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/asn1js"
+    },
+    {
+      "name": "async",
+      "version": "3.2.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/async"
+    },
+    {
+      "name": "async-exit-hook",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/async-exit-hook"
+    },
+    {
+      "name": "asynckit",
+      "version": "0.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/asynckit"
+    },
+    {
+      "name": "at-least-node",
+      "version": "1.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/at-least-node"
+    },
+    {
+      "name": "aws4",
+      "version": "1.13.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/aws4"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/asar/node_modules/balanced-match"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/universal/node_modules/balanced-match"
+    },
+    {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/balanced-match"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/dir-compare/node_modules/balanced-match"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/filelist/node_modules/balanced-match"
+    },
+    {
+      "name": "balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/glob/node_modules/balanced-match"
+    },
+    {
+      "name": "base64-js",
+      "version": "1.5.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/base64-js"
+    },
+    {
+      "name": "benchmark",
+      "version": "1.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/fast-uri/benchmark"
+    },
+    {
+      "name": "bluebird",
+      "version": "3.7.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/bluebird"
+    },
+    {
+      "name": "boolean",
+      "version": "3.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/boolean"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/asar/node_modules/brace-expansion"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.8",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/universal/node_modules/brace-expansion"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/brace-expansion"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/dir-compare/node_modules/brace-expansion"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.8",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/filelist/node_modules/brace-expansion"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/glob/node_modules/brace-expansion"
+    },
+    {
+      "name": "buffer-from",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/buffer-from"
+    },
+    {
+      "name": "builder-util",
+      "version": "26.16.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/builder-util"
+    },
+    {
+      "name": "builder-util-runtime",
+      "version": "9.7.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/builder-util-runtime"
+    },
+    {
+      "name": "bytestreamjs",
+      "version": "2.0.1",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/bytestreamjs"
+    },
+    {
+      "name": "cacheable-lookup",
+      "version": "5.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/cacheable-lookup"
+    },
+    {
+      "name": "cacheable-request",
+      "version": "7.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/cacheable-request"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/call-bind-apply-helpers"
+    },
+    {
+      "name": "chalk",
+      "version": "4.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/chalk"
+    },
+    {
+      "name": "chownr",
+      "version": "3.0.0",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/chownr"
+    },
+    {
+      "name": "chromium-pickle-js",
+      "version": "0.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/chromium-pickle-js"
+    },
+    {
+      "name": "ci-info",
+      "version": "4.3.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/ci-info"
+    },
+    {
+      "name": "ci-info",
+      "version": "4.5.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/ci-info"
+    },
+    {
+      "name": "cliui",
+      "version": "8.0.1",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/cliui"
+    },
+    {
+      "name": "clone-response",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/clone-response"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/color-convert"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/color-name"
+    },
+    {
+      "name": "combined-stream",
+      "version": "1.0.8",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/combined-stream"
+    },
+    {
+      "name": "commander",
+      "version": "5.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/commander"
+    },
+    {
+      "name": "commander",
+      "version": "9.5.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/postject/node_modules/commander"
+    },
+    {
+      "name": "compare-version",
+      "version": "0.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/compare-version"
+    },
+    {
+      "name": "concat-map",
+      "version": "0.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/concat-map"
+    },
+    {
+      "name": "core-util-is",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/core-util-is"
+    },
+    {
+      "name": "cross-dirname",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/cross-dirname"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/cross-spawn"
     },
     {
       "name": "csstype",
@@ -582,10 +1107,88 @@
       "path": "apps/desktop/node_modules/debug"
     },
     {
+      "name": "decompress-response",
+      "version": "6.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/decompress-response"
+    },
+    {
+      "name": "defer-to-connect",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/defer-to-connect"
+    },
+    {
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/define-data-property"
+    },
+    {
+      "name": "define-properties",
+      "version": "1.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/define-properties"
+    },
+    {
+      "name": "delayed-stream",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/delayed-stream"
+    },
+    {
+      "name": "detect-node",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/detect-node"
+    },
+    {
+      "name": "dir-compare",
+      "version": "4.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/dir-compare"
+    },
+    {
+      "name": "dmg-builder",
+      "version": "26.18.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/dmg-builder"
+    },
+    {
       "name": "dompurify",
       "version": "3.5.1",
       "license": "(MPL-2.0 OR Apache-2.0)",
       "path": "apps/desktop/node_modules/dompurify"
+    },
+    {
+      "name": "dotenv",
+      "version": "16.6.1",
+      "license": "BSD-2-Clause",
+      "path": "apps/desktop/node_modules/dotenv"
+    },
+    {
+      "name": "dotenv-expand",
+      "version": "11.0.7",
+      "license": "BSD-2-Clause",
+      "path": "apps/desktop/node_modules/dotenv-expand"
+    },
+    {
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/dunder-proto"
+    },
+    {
+      "name": "duplexer2",
+      "version": "0.1.4",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/duplexer2"
+    },
+    {
+      "name": "ejs",
+      "version": "3.1.10",
+      "license": "Apache-2.0",
+      "path": "apps/desktop/node_modules/ejs"
     },
     {
       "name": "electron",
@@ -594,10 +1197,94 @@
       "path": "apps/desktop/node_modules/electron"
     },
     {
+      "name": "electron-builder",
+      "version": "26.18.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-builder"
+    },
+    {
+      "name": "electron-builder-squirrel-windows",
+      "version": "26.18.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-builder-squirrel-windows"
+    },
+    {
+      "name": "electron-publish",
+      "version": "26.18.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-publish"
+    },
+    {
+      "name": "electron-winstaller",
+      "version": "5.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-winstaller"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/emoji-regex"
+    },
+    {
+      "name": "end-of-stream",
+      "version": "1.4.5",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/end-of-stream"
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/env-paths"
+    },
+    {
       "name": "env-paths",
       "version": "3.0.0",
       "license": "MIT",
       "path": "apps/desktop/node_modules/env-paths"
+    },
+    {
+      "name": "env-paths",
+      "version": "2.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-gyp/node_modules/env-paths"
+    },
+    {
+      "name": "err-code",
+      "version": "2.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/err-code"
+    },
+    {
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/es-define-property"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/es-errors"
+    },
+    {
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/es-object-atoms"
+    },
+    {
+      "name": "es-set-tostringtag",
+      "version": "2.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/es-set-tostringtag"
+    },
+    {
+      "name": "es6-error",
+      "version": "4.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/es6-error"
     },
     {
       "name": "esbuild",
@@ -606,10 +1293,172 @@
       "path": "apps/desktop/node_modules/esbuild"
     },
     {
+      "name": "escalade",
+      "version": "3.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/escalade"
+    },
+    {
+      "name": "escape-string-regexp",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/escape-string-regexp"
+    },
+    {
+      "name": "exponential-backoff",
+      "version": "3.1.3",
+      "license": "Apache-2.0",
+      "path": "apps/desktop/node_modules/exponential-backoff"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/fast-deep-equal"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/fast-uri"
+    },
+    {
       "name": "fdir",
       "version": "6.5.0",
       "license": "MIT",
       "path": "apps/desktop/node_modules/fdir"
+    },
+    {
+      "name": "filelist",
+      "version": "1.0.6",
+      "license": "Apache-2.0",
+      "path": "apps/desktop/node_modules/filelist"
+    },
+    {
+      "name": "form-data",
+      "version": "4.0.7",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/form-data"
+    },
+    {
+      "name": "fs-extra",
+      "version": "9.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/fuses/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "9.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/notarize/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.4.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/universal/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.4.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/windows-sign/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "9.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@malept/flatpak-bundler/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "8.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/@electron/get/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "7.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-winstaller/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "10.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/fs-extra"
+    },
+    {
+      "name": "fs-extra",
+      "version": "11.3.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/unzipper/node_modules/fs-extra"
+    },
+    {
+      "name": "fs.realpath",
+      "version": "1.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/fs.realpath"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/function-bind"
+    },
+    {
+      "name": "get-caller-file",
+      "version": "2.0.5",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/get-caller-file"
+    },
+    {
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/get-intrinsic"
+    },
+    {
+      "name": "get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/get-proto"
+    },
+    {
+      "name": "get-stream",
+      "version": "5.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/get-stream"
+    },
+    {
+      "name": "glob",
+      "version": "7.2.3",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/glob"
+    },
+    {
+      "name": "global-agent",
+      "version": "3.0.0",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/global-agent"
+    },
+    {
+      "name": "globalthis",
+      "version": "1.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/globalthis"
+    },
+    {
+      "name": "gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/gopd"
+    },
+    {
+      "name": "got",
+      "version": "11.8.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/got"
     },
     {
       "name": "graceful-fs",
@@ -618,10 +1467,316 @@
       "path": "apps/desktop/node_modules/graceful-fs"
     },
     {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/has-flag"
+    },
+    {
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/has-property-descriptors"
+    },
+    {
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/has-symbols"
+    },
+    {
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/has-tostringtag"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/hasown"
+    },
+    {
+      "name": "hosted-git-info",
+      "version": "4.1.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/hosted-git-info"
+    },
+    {
+      "name": "http-cache-semantics",
+      "version": "4.3.0",
+      "license": "BSD-2-Clause",
+      "path": "apps/desktop/node_modules/http-cache-semantics"
+    },
+    {
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/http-proxy-agent"
+    },
+    {
+      "name": "http2-wrapper",
+      "version": "1.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/http2-wrapper"
+    },
+    {
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/https-proxy-agent"
+    },
+    {
+      "name": "inflight",
+      "version": "1.0.6",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/inflight"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/inherits"
+    },
+    {
+      "name": "is-fullwidth-code-point",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/is-fullwidth-code-point"
+    },
+    {
+      "name": "isarray",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/isarray"
+    },
+    {
+      "name": "isbinaryfile",
+      "version": "4.0.10",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/@electron/osx-sign/node_modules/isbinaryfile"
+    },
+    {
+      "name": "isbinaryfile",
+      "version": "5.0.7",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/isbinaryfile"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/cross-spawn/node_modules/isexe"
+    },
+    {
+      "name": "isexe",
+      "version": "3.1.5",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/isexe"
+    },
+    {
+      "name": "isexe",
+      "version": "4.0.0",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/node-gyp/node_modules/isexe"
+    },
+    {
+      "name": "jake",
+      "version": "10.9.4",
+      "license": "Apache-2.0",
+      "path": "apps/desktop/node_modules/jake"
+    },
+    {
+      "name": "jiti",
+      "version": "2.7.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/jiti"
+    },
+    {
+      "name": "js-yaml",
+      "version": "4.3.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/js-yaml"
+    },
+    {
+      "name": "json-buffer",
+      "version": "3.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/json-buffer"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/json-schema-traverse"
+    },
+    {
+      "name": "json-stringify-safe",
+      "version": "5.0.1",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/json-stringify-safe"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/json5"
+    },
+    {
+      "name": "jsonfile",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/jsonfile"
+    },
+    {
+      "name": "jsonfile",
+      "version": "4.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-winstaller/node_modules/jsonfile"
+    },
+    {
+      "name": "jsonfile",
+      "version": "6.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/jsonfile"
+    },
+    {
+      "name": "keyv",
+      "version": "4.5.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/keyv"
+    },
+    {
+      "name": "lazy-val",
+      "version": "1.0.5",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/lazy-val"
+    },
+    {
+      "name": "lodash",
+      "version": "4.18.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/lodash"
+    },
+    {
+      "name": "lowercase-keys",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/lowercase-keys"
+    },
+    {
+      "name": "lru-cache",
+      "version": "6.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/lru-cache"
+    },
+    {
       "name": "marked",
       "version": "18.4.2",
       "license": "MIT",
       "path": "apps/desktop/node_modules/marked"
+    },
+    {
+      "name": "matcher",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/matcher"
+    },
+    {
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/math-intrinsics"
+    },
+    {
+      "name": "mime",
+      "version": "2.6.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/mime"
+    },
+    {
+      "name": "mime-db",
+      "version": "1.52.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/mime-db"
+    },
+    {
+      "name": "mime-types",
+      "version": "2.1.35",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/mime-types"
+    },
+    {
+      "name": "mimic-response",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/decompress-response/node_modules/mimic-response"
+    },
+    {
+      "name": "mimic-response",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/mimic-response"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/@electron/asar/node_modules/minimatch"
+    },
+    {
+      "name": "minimatch",
+      "version": "9.0.9",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/@electron/universal/node_modules/minimatch"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/dir-compare/node_modules/minimatch"
+    },
+    {
+      "name": "minimatch",
+      "version": "5.1.9",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/filelist/node_modules/minimatch"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/glob/node_modules/minimatch"
+    },
+    {
+      "name": "minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/minimatch"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/minimist"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/minipass"
+    },
+    {
+      "name": "minizlib",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/minizlib"
+    },
+    {
+      "name": "mkdirp",
+      "version": "0.5.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/mkdirp"
     },
     {
       "name": "ms",
@@ -636,6 +1791,84 @@
       "path": "apps/desktop/node_modules/nanoid"
     },
     {
+      "name": "node-abi",
+      "version": "4.45.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-abi"
+    },
+    {
+      "name": "node-api-version",
+      "version": "0.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-api-version"
+    },
+    {
+      "name": "node-gyp",
+      "version": "12.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-gyp"
+    },
+    {
+      "name": "node-int64",
+      "version": "0.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-int64"
+    },
+    {
+      "name": "nopt",
+      "version": "9.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/nopt"
+    },
+    {
+      "name": "normalize-url",
+      "version": "6.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/normalize-url"
+    },
+    {
+      "name": "object-keys",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/object-keys"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/once"
+    },
+    {
+      "name": "p-cancelable",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/p-cancelable"
+    },
+    {
+      "name": "p-limit",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/p-limit"
+    },
+    {
+      "name": "path-is-absolute",
+      "version": "1.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/path-is-absolute"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/path-key"
+    },
+    {
+      "name": "pe-library",
+      "version": "0.4.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/pe-library"
+    },
+    {
       "name": "picocolors",
       "version": "1.1.1",
       "license": "ISC",
@@ -648,16 +1881,82 @@
       "path": "apps/desktop/node_modules/picomatch"
     },
     {
+      "name": "pkijs",
+      "version": "3.4.3",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/pkijs"
+    },
+    {
+      "name": "plist",
+      "version": "3.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/plist"
+    },
+    {
       "name": "postcss",
       "version": "8.5.35",
       "license": "MIT",
       "path": "apps/desktop/node_modules/postcss"
     },
     {
+      "name": "postject",
+      "version": "1.0.0-alpha.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/postject"
+    },
+    {
+      "name": "proc-log",
+      "version": "6.1.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/proc-log"
+    },
+    {
+      "name": "process-nextick-args",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/process-nextick-args"
+    },
+    {
       "name": "progress",
       "version": "2.0.3",
       "license": "MIT",
       "path": "apps/desktop/node_modules/progress"
+    },
+    {
+      "name": "promise-retry",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/promise-retry"
+    },
+    {
+      "name": "proper-lockfile",
+      "version": "4.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/proper-lockfile"
+    },
+    {
+      "name": "pump",
+      "version": "3.0.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/pump"
+    },
+    {
+      "name": "pvtsutils",
+      "version": "1.3.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/pvtsutils"
+    },
+    {
+      "name": "pvutils",
+      "version": "1.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/pvutils"
+    },
+    {
+      "name": "quick-lru",
+      "version": "5.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/quick-lru"
     },
     {
       "name": "react",
@@ -672,10 +1971,88 @@
       "path": "apps/desktop/node_modules/react-dom"
     },
     {
+      "name": "read-binary-file-arch",
+      "version": "1.0.6",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/read-binary-file-arch"
+    },
+    {
+      "name": "readable-stream",
+      "version": "2.3.8",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/readable-stream"
+    },
+    {
+      "name": "require-directory",
+      "version": "2.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/require-directory"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/require-from-string"
+    },
+    {
+      "name": "resedit",
+      "version": "1.7.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/resedit"
+    },
+    {
+      "name": "resolve-alpn",
+      "version": "1.2.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/resolve-alpn"
+    },
+    {
+      "name": "responselike",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/responselike"
+    },
+    {
+      "name": "retry",
+      "version": "0.12.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/retry"
+    },
+    {
+      "name": "rimraf",
+      "version": "2.6.3",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/rimraf"
+    },
+    {
+      "name": "roarr",
+      "version": "2.15.4",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/roarr"
+    },
+    {
       "name": "rollup",
       "version": "4.71.1",
       "license": "MIT",
       "path": "apps/desktop/node_modules/rollup"
+    },
+    {
+      "name": "safe-buffer",
+      "version": "5.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/safe-buffer"
+    },
+    {
+      "name": "sanitize-filename",
+      "version": "1.6.5",
+      "license": "WTFPL OR ISC",
+      "path": "apps/desktop/node_modules/sanitize-filename"
+    },
+    {
+      "name": "sax",
+      "version": "1.8.1",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/sax"
     },
     {
       "name": "scheduler",
@@ -685,9 +2062,69 @@
     },
     {
       "name": "semver",
+      "version": "6.3.2",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/@electron/get/node_modules/semver"
+    },
+    {
+      "name": "semver",
+      "version": "7.7.4",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/semver"
+    },
+    {
+      "name": "semver",
       "version": "7.8.6",
       "license": "ISC",
       "path": "apps/desktop/node_modules/semver"
+    },
+    {
+      "name": "semver",
+      "version": "5.7.3",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/tiny-async-pool/node_modules/semver"
+    },
+    {
+      "name": "semver-compare",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/semver-compare"
+    },
+    {
+      "name": "serialize-error",
+      "version": "7.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/serialize-error"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/shebang-command"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/shebang-regex"
+    },
+    {
+      "name": "signal-exit",
+      "version": "3.0.7",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/signal-exit"
+    },
+    {
+      "name": "simple-update-notifier",
+      "version": "2.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/simple-update-notifier"
+    },
+    {
+      "name": "source-map",
+      "version": "0.6.1",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/source-map"
     },
     {
       "name": "source-map-js",
@@ -696,10 +2133,76 @@
       "path": "apps/desktop/node_modules/source-map-js"
     },
     {
+      "name": "source-map-support",
+      "version": "0.5.21",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/source-map-support"
+    },
+    {
+      "name": "sprintf-js",
+      "version": "1.1.3",
+      "license": "BSD-3-Clause",
+      "path": "apps/desktop/node_modules/sprintf-js"
+    },
+    {
+      "name": "stat-mode",
+      "version": "1.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/stat-mode"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/string-width"
+    },
+    {
+      "name": "string_decoder",
+      "version": "1.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/string_decoder"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "6.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/strip-ansi"
+    },
+    {
       "name": "sumchecker",
       "version": "3.0.1",
       "license": "Apache-2.0",
       "path": "apps/desktop/node_modules/sumchecker"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/supports-color"
+    },
+    {
+      "name": "tar",
+      "version": "7.5.24",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/tar"
+    },
+    {
+      "name": "temp",
+      "version": "0.9.4",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/temp"
+    },
+    {
+      "name": "temp-file",
+      "version": "3.4.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/temp-file"
+    },
+    {
+      "name": "tiny-async-pool",
+      "version": "1.3.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/tiny-async-pool"
     },
     {
       "name": "tinyglobby",
@@ -708,10 +2211,46 @@
       "path": "apps/desktop/node_modules/tinyglobby"
     },
     {
+      "name": "tmp",
+      "version": "0.2.7",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/tmp"
+    },
+    {
+      "name": "tmp-promise",
+      "version": "3.0.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/tmp-promise"
+    },
+    {
+      "name": "truncate-utf8-bytes",
+      "version": "1.0.2",
+      "license": "WTFPL",
+      "path": "apps/desktop/node_modules/truncate-utf8-bytes"
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "path": "apps/desktop/node_modules/tslib"
+    },
+    {
+      "name": "type-fest",
+      "version": "0.13.1",
+      "license": "(MIT OR CC0-1.0)",
+      "path": "apps/desktop/node_modules/type-fest"
+    },
+    {
       "name": "typescript",
       "version": "5.9.3",
       "license": "Apache-2.0",
       "path": "apps/desktop/node_modules/typescript"
+    },
+    {
+      "name": "undici",
+      "version": "6.29.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/node-gyp/node_modules/undici"
     },
     {
       "name": "undici",
@@ -726,16 +2265,130 @@
       "path": "apps/desktop/node_modules/undici-types"
     },
     {
+      "name": "universalify",
+      "version": "0.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/app-builder-lib/node_modules/universalify"
+    },
+    {
+      "name": "universalify",
+      "version": "0.1.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/electron-winstaller/node_modules/universalify"
+    },
+    {
+      "name": "universalify",
+      "version": "2.0.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/universalify"
+    },
+    {
+      "name": "unzipper",
+      "version": "0.12.5",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/unzipper"
+    },
+    {
+      "name": "utf8-byte-length",
+      "version": "1.0.5",
+      "license": "(WTFPL OR MIT)",
+      "path": "apps/desktop/node_modules/utf8-byte-length"
+    },
+    {
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/util-deprecate"
+    },
+    {
       "name": "vite",
       "version": "7.3.8",
       "license": "MIT",
       "path": "apps/desktop/node_modules/vite"
     },
     {
+      "name": "webcrypto-core",
+      "version": "1.9.2",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/webcrypto-core"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/cross-spawn/node_modules/which"
+    },
+    {
+      "name": "which",
+      "version": "6.0.1",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/node-gyp/node_modules/which"
+    },
+    {
+      "name": "which",
+      "version": "5.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/which"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/wrap-ansi"
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/wrappy"
+    },
+    {
       "name": "ws",
       "version": "8.23.3",
       "license": "MIT",
       "path": "apps/desktop/node_modules/ws"
+    },
+    {
+      "name": "xmlbuilder",
+      "version": "15.1.1",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/xmlbuilder"
+    },
+    {
+      "name": "y18n",
+      "version": "5.0.8",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/y18n"
+    },
+    {
+      "name": "yallist",
+      "version": "5.0.0",
+      "license": "BlueOak-1.0.0",
+      "path": "apps/desktop/node_modules/tar/node_modules/yallist"
+    },
+    {
+      "name": "yallist",
+      "version": "4.0.0",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/yallist"
+    },
+    {
+      "name": "yargs",
+      "version": "17.7.3",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/yargs"
+    },
+    {
+      "name": "yargs-parser",
+      "version": "21.1.1",
+      "license": "ISC",
+      "path": "apps/desktop/node_modules/yargs-parser"
+    },
+    {
+      "name": "yocto-queue",
+      "version": "0.1.0",
+      "license": "MIT",
+      "path": "apps/desktop/node_modules/yocto-queue"
     }
   ]
 }

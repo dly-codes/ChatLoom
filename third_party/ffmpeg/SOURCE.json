@@ -1,0 +1,12 @@
+{
+  "component": "FFmpeg",
+  "version": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "binary_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+  "origin": "https://www.gyan.dev/ffmpeg/builds/",
+  "source_information": "https://www.gyan.dev/ffmpeg/builds/#source-code",
+  "license": "GPL-3.0-or-later",
+  "license_file": "GPL-3.0.txt",
+  "license_text_source": "https://github.com/FFmpeg/FFmpeg/blob/master/COPYING.GPLv3",
+  "modified": false,
+  "note": "imageio-ffmpeg封装层为BSD许可证，FFmpeg独立程序遵循自身许可证。公开分发须按对应构建版本提供许可证要求的相应源码及构建信息。"
+}
