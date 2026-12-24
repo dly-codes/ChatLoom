@@ -43,6 +43,8 @@ class Repository:
                     run_id TEXT NOT NULL, sequence INTEGER NOT NULL, data TEXT NOT NULL,
                     PRIMARY KEY(run_id, sequence));
                 CREATE TABLE IF NOT EXISTS run_read_coverage(run_id TEXT PRIMARY KEY,data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS run_checkpoints(run_id TEXT PRIMARY KEY,data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS chat_analysis_plans(run_id TEXT PRIMARY KEY,data TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS run_time_ranges (
                     run_id TEXT PRIMARY KEY, data TEXT NOT NULL);
             """)
@@ -73,6 +75,8 @@ class Repository:
         settings = json.loads(row[0]) if row else {"model": "gpt-4.1-mini", "base_url": "https://api.openai.com/v1"}
         from .settings import budget_settings
         settings.update(budget_settings(settings))
+        # 旧版并行数配置不再限制调度。
+        settings.pop('summary_concurrency', None)
         protected = settings.pop("protected_key", None)
         if reveal:
             key = os.environ.get("WECHAT_AI_API_KEY", "")
@@ -98,6 +102,7 @@ class Repository:
             stored = json.loads(row[0]) if row else {}
             stored.update(model=model, base_url=base_url)
             stored.update(budgets)
+            stored.pop('summary_concurrency', None)
             if data.get("clear_key"):
                 stored.pop("protected_key", None)
             elif data.get("api_key"):
@@ -132,6 +137,14 @@ class Repository:
                 conn.execute("INSERT OR REPLACE INTO conversation_selection VALUES(?,?)", (account, conversation_id))
             runs = [dict(r) for r in conn.execute(
                 "SELECT id,question,answer,status,error,citations,scope,skill,created,usage FROM runs WHERE conversation_id=? ORDER BY created", (conversation_id,))]
+            resumable = {r[0] for r in conn.execute('''SELECT r.id FROM runs r
+                WHERE r.conversation_id=? AND r.status IN ('incomplete','cancelled','interrupted')
+                AND (EXISTS(SELECT 1 FROM run_checkpoints p WHERE p.run_id=r.id)
+                OR (EXISTS(SELECT 1 FROM run_time_ranges t WHERE t.run_id=r.id)
+                AND EXISTS(SELECT 1 FROM tool_calls t WHERE t.run_id=r.id AND t.tool IN
+                ('get_messages','get_conversation_batch','search_messages','get_message_context','get_citation_context'))))''', (conversation_id,))}
+            budgets = {r[0]: json.loads(r[1]).get('ceilings') for r in conn.execute(
+                'SELECT p.run_id,p.data FROM run_checkpoints p JOIN runs r ON r.id=p.run_id WHERE r.conversation_id=?', (conversation_id,))}
             calls = {}
             for record in conn.execute("SELECT m.run_id,m.data FROM model_calls m JOIN runs r ON r.id=m.run_id WHERE r.conversation_id=? ORDER BY m.sequence", (conversation_id,)):
                 calls.setdefault(record[0], []).append(json.loads(record[1]))
@@ -142,6 +155,13 @@ class Repository:
                 memory_usage.setdefault(record[0],[]).append(json.loads(record[1]))
             coverage={r[0]:json.loads(r[1]) for r in conn.execute('SELECT c.run_id,c.data FROM run_read_coverage c JOIN runs r ON r.id=c.run_id WHERE r.conversation_id=?',(conversation_id,))}
         for run in runs:
+            from .errors import public_saved_error, is_saved_timeout
+            if run['status'] == 'failed' and run['id'] in budgets and is_saved_timeout(run['error']):
+                run['status'] = 'incomplete'
+                resumable.add(run['id'])
+            run['error'] = public_saved_error(run['error'])
+            run['can_resume'] = row['kind'] == 'chat' and run['id'] in resumable
+            run['limits'] = budgets.get(run['id'])
             run["citations"] = json.loads(run["citations"])
             # 旧版保存的引用预览可能仍是 XML，展示时统一转为可读摘要。
             from chatloom.application.chat_reader import parse_message_content
@@ -152,6 +172,10 @@ class Repository:
             run["model_calls"] = calls.get(run["id"], [])
             run["time_range"] = time_ranges.get(run["id"])
             run["coverage"] = coverage.get(run["id"])
+            # 历史中未完成的分段拼接稿仅是检查点，不作为最终报告展示。
+            if run['coverage'] and run['coverage'].get('mode') == 'segmented' and run['status'] != 'completed':
+                run['answer'] = ''
+                run['citations'] = []
             run["memory_usage"] = memory_usage.get(run["id"],[])
         return {**dict(row), "runs": runs}
 

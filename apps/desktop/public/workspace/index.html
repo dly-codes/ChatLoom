@@ -105,7 +105,7 @@
       <label>问答最大工具调用次数<input id="ai-tool-limit" type="number" min="1" max="5000" value="40" required></label>
       <label>看板最大模型请求次数<input id="ai-dashboard-request-limit" type="number" min="1" max="1000" value="80" required></label>
       <label>看板最大 Token<input id="ai-dashboard-token-limit" type="number" min="1000" max="10000000" value="400000" required></label>
-      <p>保存后对新问答和下一轮看板分析生效。定时任务在任务内独立设置。Token 为累计输入与输出用量，不是模型上下文长度；最后一次请求可能超过预算。</p>
+      <p>保存后对新问答和下一轮看板分析生效。问答分段不设固定并行上限，按预算和依赖关系异步派发；微信读取保持串行。定时任务在任务内独立设置。Token 为累计输入与输出用量，不是模型上下文长度；在途请求先按估算预留预算，服务返回的实际用量仍可能超过预留。</p>
       </fieldset>
       <button id="ai-test-connection" type="button">测试连接</button><span id="ai-test-result" role="status" aria-live="polite"></span>
       <p>使用当前填写的配置发送最小模型请求，不保存配置、不发送聊天内容，可能产生少量费用。API Key 留空则使用已保存密钥。</p>

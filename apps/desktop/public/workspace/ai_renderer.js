@@ -11,6 +11,7 @@ function setBusy(busy) {
   $('ai-new').disabled = busy;
   $('ai-rename').disabled = busy || aiState.loadingHistory || !aiState.cid;
   $('ai-save-settings').disabled = busy;
+  for (const button of document.querySelectorAll('.ai-resume')) button.disabled = busy || aiState.loadingHistory || !aiState.account;
   drawAIHistoryList();
   window.dispatchEvent(new Event('ai-busy-changed'));
 }
@@ -60,7 +61,10 @@ function appendTurn(question, answer = '', statusText = '') {
     monitorToggle.setAttribute('aria-expanded', String(!monitor.hidden));
   };
   const timeRange = el('div', 'ai-effective-time'), coverage=el('div','ai-read-coverage');
-  const output = { body, state, answer, citations: [], monitorTitle, monitorBody, calls: [], usage: null, timeRange, coverage };
+  const resume = el('button', 'ai-resume', '继续分析'); resume.hidden = true;
+  resume.title = '复用已读消息和进度，增加一次当前配置的预算后继续；会调用模型并可能产生费用';
+  const output = { body, state, answer, citations: [], monitorTitle, monitorBody, calls: [], usage: null, timeRange, coverage, resume };
+  resume.onclick = () => resumeAnalysis(output).catch(aiError);
   copy.onclick = async () => {
     const text = output.answer || body.textContent;
     if (!text.trim()) { feedback('当前还没有可复制的回答'); return; }
@@ -73,10 +77,28 @@ function appendTurn(question, answer = '', statusText = '') {
       await window.wechat.ai.copy(result); copy.textContent = '已复制'; setTimeout(() => { copy.textContent = '复制回答'; }, 1500);
     } catch (e) { aiError(e); }
   };
-  const save=el('button','','收藏');save.onclick=()=>{if(!output.runId){feedback('请等待这次回答保存后再收藏');return;}openKnowledgeEditor({kind:'ai',run_id:output.runId}).catch(aiError);};
-  const buttons = el('div', 'ai-turn-tools'); buttons.append(monitorToggle, copy, save);
+  const save=el('button','','收藏');save.onclick=()=>{if(output.readCoverage?.mode==='segmented'&&!output.reportCompleted){feedback('最终报告尚未完成，生成后可以收藏');return;}if(!output.runId){feedback('请等待这次回答保存后再收藏');return;}openKnowledgeEditor({kind:'ai',run_id:output.runId}).catch(aiError);};
+  const buttons = el('div', 'ai-turn-tools'); buttons.append(resume, monitorToggle, copy, save);
   actions.append(state, buttons); turn.append(timeRange, coverage, body, actions, monitor); area.append(turn);
   return output;
+}
+async function resumeAnalysis(output) {
+  if (aiState.busy || aiState.loadingHistory || !output.runId) return;
+  const scope = scopeSnapshot(), epoch = aiState.epoch;
+  aiState.output = output; aiState.rid = null; aiState.pendingEvents = [];
+  setBusy(true); feedback('正在恢复已读进度并增加预算…');
+  try {
+    const result = await window.wechat.ai.resume({account: aiState.account, run_id: output.runId, scope});
+    if (epoch !== aiState.epoch) { window.wechat.ai.cancel(result.run_id).catch(() => {}); return; }
+    aiState.cid = result.conversation_id; aiState.rid = result.run_id;
+    output.resume.hidden = true;
+    output.state.textContent = `已增加 ${Number(result.added_tokens).toLocaleString('zh-CN')} Token 预算，累计上限 ${Number(result.limits.tokens).toLocaleString('zh-CN')}；继续分析中`;
+    const buffered = aiState.pendingEvents; aiState.pendingEvents = [];
+    for (const item of buffered) receiveEvent(item);
+  } catch (error) {
+    if (epoch !== aiState.epoch) return;
+    aiState.pendingEvents = []; setBusy(false); throw error;
+  }
 }
 function renderTimeRange(output, range) {
   if (!range) return;
@@ -99,9 +121,14 @@ function renderMonitoring(output, calls = output.calls, usage = output.usage) {
   const thead = el('thead'); thead.append(head); table.append(thead); const tbody = el('tbody');
   for (const call of calls) {
     const row = el('tr');
-    const status = {running:'请求中',completed:'已返回',interrupted:'中断 / 未获完整响应',blocked:'预算阻止，未发送'}[call.status] || call.status;
-    for (const value of [call.sequence, format(call.input_tokens), format(call.output_tokens), format(call.total_tokens), call.elapsed_ms === null ? '—' : `${(call.elapsed_ms / 1000).toFixed(1)}s`, [status, ...(call.tools || [])].join(' · ')]) row.append(el('td', '', value));
-    if (call.reasoning_tokens || call.cache_read_tokens) row.title = `推理 Token：${call.reasoning_tokens || 0}（已含在输出中）；缓存读取 Token：${call.cache_read_tokens || 0}（已含在输入中）`;
+    const status = {running:'请求中',completed:'已返回',interrupted:'中断 / 未获完整响应',timed_out:'超时 / 未获完整响应',blocked:'预算阻止，未发送'}[call.status] || call.status;
+    const failure = {invalid_citations:'引用校验失败',empty_output:'回答为空',output_length:'输出长度不足',output_validation:'输出校验失败',empty_response:'响应无正文',invalid_response:'响应格式异常',timeout:'请求超时',content_filter:'服务商内容过滤',model_error:'结果处理异常'}[call.error_code];
+    for (const value of [call.sequence, format(call.input_tokens), format(call.output_tokens), format(call.total_tokens), call.elapsed_ms === null ? '—' : `${(call.elapsed_ms / 1000).toFixed(1)}s`, [status, call.stage, failure, ...(call.tools || [])].filter(Boolean).join(' · ')]) row.append(el('td', '', value));
+    const details = [];
+    if(call.started_at)details.push(`开始：${new Date(call.started_at*1000).toLocaleString('zh-CN',{hour12:false})}`);
+    if(call.finished_at)details.push(`结束：${new Date(call.finished_at*1000).toLocaleString('zh-CN',{hour12:false})}`);
+    if(call.reasoning_tokens||call.cache_read_tokens)details.push(`推理 Token：${call.reasoning_tokens||0}（已含在输出中）；缓存读取 Token：${call.cache_read_tokens||0}（已含在输入中）`);
+    row.title=details.join('\n');
     tbody.append(row);
   }
   table.append(tbody); output.monitorBody.append(table, el('div', 'monitor-note', '输入包含历史和工具结果，会随轮次重复计入。— 表示等待统计或服务未返回用量。'));
@@ -171,12 +198,19 @@ function receiveEvent(event) {
   const output = aiState.output;
   output.runId=event.run_id;
   if(event.event==='read_coverage'){output.readCoverage=event.coverage;renderReadCoverage(output);}
+  if(event.event==='analysis_progress'){
+    output.readCoverage=event.coverage;output.limits=event.limits;output.reportCompleted=false;
+    renderAnswer(output,'',[]);
+    renderMonitoring(output,output.calls,event.usage);renderReadCoverage(output);
+    output.state.textContent=event.coverage.stage;feedback(event.coverage.stage);
+  }
   if (event.event === 'task_action' && event.task && event.action !== 'list_analysis_tasks') {
     const link = el('button', '', `查看任务：${event.task.definition.name}`);
     link.onclick = () => { showWorkspace('tasks'); reloadTasks().catch(error => feedback(error.message)); };
     output.state.after(link);
   }
-  if (event.event === 'run_started') feedback('正在准备本次分析范围…');
+  if (event.event === 'run_started') { output.limits = event.limits; renderReadCoverage(output); feedback('正在准备本次分析范围…'); }
+  else if (event.event === 'run_resumed') feedback(`已复用原进度，累计 Token 上限增加至 ${Number(event.limits.tokens).toLocaleString('zh-CN')}`);
   else if (event.event === 'memory_reused') { output.memoryUsage=(output.memoryUsage||[]).filter(item=>item.source_run_id!==event.memory.source_run_id).concat(event.memory); renderReadCoverage(output); }
   else if (event.event === 'time_range_selected') renderTimeRange(output, event.time_range);
   else if (event.event === 'model_call') {
@@ -193,8 +227,12 @@ function receiveEvent(event) {
     feedback('正在生成回答…');
   }
   else if (['run_completed', 'run_cancelled', 'run_failed', 'run_incomplete'].includes(event.event)) {
-    renderAnswer(output, event.answer || output.answer || output.body.textContent, event.citations || []);
+    output.reportCompleted = event.event === 'run_completed';
+    const pendingReport = output.readCoverage?.mode === 'segmented' && event.event !== 'run_completed';
+    renderAnswer(output, pendingReport ? '' : (event.answer ?? output.answer ?? output.body.textContent), pendingReport ? [] : (event.citations || []));
     output.state.textContent = event.event === 'run_completed' ? '已完成 · 已保存' : event.event === 'run_cancelled' ? '已停止 · 部分回答已保存' : event.event === 'run_incomplete' ? `未完成：${event.error}` : `失败：${event.error}`;
+    output.resume.hidden = !event.can_resume;
+    if (pendingReport && event.event === 'run_cancelled') output.state.textContent = '已停止 · 分段进度已保存，最终报告尚未完成';
     feedback(event.event === 'run_completed' ? '回答完成 · 点击引用可查看原文' : output.state.textContent);
     aiState.rid = null; setBusy(false); refreshHistory().catch(aiError); scrollAI();
   }
@@ -288,7 +326,9 @@ async function openAIConversation(cid) {
     aiState.cid = cid; $('ai-messages').replaceChildren();
     for (const run of conversation.runs) {
       const output = appendTurn(run.question, '', run.status === 'incomplete' ? `未完成：${run.error || '分析已中断'}` : run.error ? `失败：${run.error}` : ({completed:'已完成 · 已保存',cancelled:'已停止',interrupted:'上次运行已中断',failed:'失败'}[run.status] || '运行中'));
-      output.runId=run.id;
+      output.runId=run.id;output.reportCompleted=run.status==='completed';
+      output.resume.hidden = !run.can_resume;
+      output.limits = run.limits;
       renderAnswer(output, run.answer, run.citations);
       renderMonitoring(output, run.model_calls || [], run.usage);
       renderTimeRange(output, run.time_range);
@@ -428,7 +468,12 @@ function renderReadCoverage(output){
   const data=output.readCoverage,usage=output.usage;
   const parts=[];
   if(output.memoryUsage?.length)parts.push('基于此前分析 · '+output.memoryUsage.length+' 个来源（未重新核验原文）');
+  if(data?.mode==='segmented')parts.push(`分段分析 ${data.done}/${data.total} 步 · 快照 ${data.snapshot_messages} 条消息`);
+  if(data?.mode==='segmented'&&data.dispatch_mode==='budget_and_dependencies')parts.push(`并行 ${data.active_requests||0} · 按预算调度`);
+  else if(data?.mode==='segmented'&&data.concurrency_limit)parts.push(`并行 ${data.active_requests||0}/${data.concurrency_limit}`);
+  if(data?.mode==='segmented'&&data.coverage_until)parts.push(`消息快照截至 ${new Date(data.coverage_until*1000).toLocaleString('zh-CN',{hour12:false})}`);
   if(data){parts.push(`本轮查询 ${data.queried_chats}/${data.selected_chats} 个聊天 · 读取 ${data.read_messages} 条原文`);if(data.truncated_messages)parts.push(`${data.truncated_messages} 条长文本截取`);if(data.media_messages)parts.push(`${data.media_messages} 条媒体未识别`);}
-  if(usage)parts.push(`模型 ${usage.requests||0} 次 · ${(usage.input_tokens||0)+(usage.output_tokens||0)} Token`);
+  if(usage)parts.push(`模型 ${Math.max(usage.requests||0,(output.calls||[]).filter(call=>call.status!=='blocked').length)} 次 · ${(usage.input_tokens||0)+(usage.output_tokens||0)} Token`);
+  if(output.limits?.tokens)parts.push(`累计上限 ${Number(output.limits.tokens).toLocaleString('zh-CN')} Token`);
   output.coverage.textContent=parts.join(' · ');output.coverage.title=data?.note||'本轮累计用量；逐次明细可打开监控。';
 }

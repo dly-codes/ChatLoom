@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, RunContext
-from pydantic_ai.exceptions import UsageLimitExceeded
+from pydantic_ai.exceptions import UsageLimitExceeded, ContentFilterError
 from pydantic_ai.usage import RunUsage, UsageLimits
 
 from .agent import create_model
@@ -285,7 +285,9 @@ class DashboardService:
                                                 record["usage_reported"] = True
                                         parent.repository.model_call(job_id, record)
                                         parent.emit({"event": "dashboard_model_call", "job_id": job_id, "account": request.scope.account, "call": record, "usage": asdict(usage)})
-                            if run.result is None or run.result.response.finish_reason in ("length", "error", "content_filter"):
+                            if run.result is not None and run.result.response.finish_reason == 'content_filter':
+                                raise ContentFilterError('模型服务终止生成')
+                            if run.result is None or run.result.response.finish_reason in ("length", "error"):
                                 raise ValueError("模型没有完整返回本段简报，请重试")
                             extracted = run.result.output.model_dump()
                         self.store.cache(key, extracted)
@@ -334,7 +336,8 @@ class DashboardService:
             result["error"] = "已停止分析，已完成的分段结果已保存"
         except Exception as exc:
             status = "partial" if any(group["processed"] for group in result["groups"]) else "failed"
-            error = str(exc)
+            from .errors import public_model_error
+            error = public_model_error(exc) or str(exc)
             if isinstance(exc, UsageLimitExceeded):
                 error = "本轮达到模型调用或 Token 上限，已完成分段保留；下次更新会复用缓存。" + error
             if settings.get("api_key"):

@@ -60,7 +60,7 @@ class WeChatDB:
    online=[a for a in detect_running_accounts(items) if a['running']]
    if len(online)==1:entry=online[0]
   if entry is None:raise ValueError('请明确选择一个已发现的微信账号')
-  if entry['version'] not in SUPPORTED_BUILDS:raise ValueError('当前微信版本尚未注册适配')
+  # 版本登记仅供提示，是否可用由实际读取连接判断。
   from .v4.vendor_db import WeChatDB as RawDB
   self.account=entry['account']
   with _registry_lock:self._lock=_locks.setdefault(self.account,threading.RLock())

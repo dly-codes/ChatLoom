@@ -13,7 +13,7 @@ from chatloom.application.conversations import ConversationService
 from chatloom.ai.service import AIService
 from chatloom.ai.repository import Repository
 READ_METHODS={'accounts','startup','connect','sessions','messages','media','message_reference','dashboard_groups','dashboard_stats'}
-AI_METHODS={'test_connection','settings','balance','save_settings','conversations','conversation','rename_conversation','ask','cancel','dashboard_follow','dashboard_follows','dashboard_state','dashboard_job','dashboard_generate','tasks_list','tasks_create','tasks_update','tasks_enable','tasks_delete','tasks_run','tasks_stop','tasks_report','tasks_resume','briefing_state','briefing_read','knowledge_source','knowledge_list','knowledge_get','knowledge_save','knowledge_delete'}
+AI_METHODS={'test_connection','settings','balance','save_settings','conversations','conversation','rename_conversation','ask','resume','cancel','dashboard_follow','dashboard_follows','dashboard_state','dashboard_job','dashboard_generate','tasks_list','tasks_create','tasks_update','tasks_enable','tasks_delete','tasks_run','tasks_stop','tasks_report','tasks_resume','briefing_state','briefing_read','knowledge_source','knowledge_list','knowledge_get','knowledge_save','knowledge_delete'}
 class Command(BaseModel):
  method:str=Field(max_length=100)
  params:dict=Field(default_factory=dict)

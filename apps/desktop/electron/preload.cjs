@@ -44,6 +44,7 @@ contextBridge.exposeInMainWorld('wechat', {
     conversation: (account, conversation_id) => ipcRenderer.invoke('wechat:ai', 'conversation', { account, conversation_id }),
     renameConversation: (account, conversation_id, title) => ipcRenderer.invoke('wechat:ai', 'rename_conversation', { account, conversation_id, title }),
     ask: request => ipcRenderer.invoke('wechat:ai', 'ask', request),
+    resume: params => ipcRenderer.invoke('wechat:ai', 'resume', params),
     cancel: run_id => ipcRenderer.invoke('wechat:ai', 'cancel', { run_id }),
     onEvent: listener => {
       const handler = (_event, data) => listener(data);

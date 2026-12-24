@@ -8,11 +8,13 @@ import time
 from dataclasses import asdict
 
 from pydantic_ai import Agent, ModelRetry
+from pydantic_ai.exceptions import ContentFilterError
 from pydantic_ai.usage import RunUsage, UsageLimits
 
 from .agent import create_model
 from .task_models import TaskDefinition
 from .summary_rules import stage_rules
+from .segmentation import add_merges as merge_nodes, message_parts, entry_size
 from chatloom.application.chat_reader import parse_message_content
 
 LEGACY_RULES = '''你是微信聊天分析助手，使用中文，完成用户指定的分析目标。
@@ -85,15 +87,7 @@ async def run_segmented(service, execution, request, settings, cid, rid, limit, 
         service.changed(request.scope.account,execution['task_id'],eid)
 
     def add_merges(children, label):
-        while len(children)>1:
-            following=[]
-            for index in range(0,len(children),3):
-                deps=children[index:index+3]
-                if len(deps)==1:following.extend(deps);continue
-                node={'id':len(plan['nodes']),'kind':'merge','username':'','label':label,'deps':deps,'answer':None}
-                plan['nodes'].append(node);following.append(node['id'])
-            children=following
-        return children
+        return merge_nodes(plan['nodes'], children, label)
 
     try:
         publish('准备消息快照')
@@ -121,9 +115,8 @@ async def run_segmented(service, execution, request, settings, cid, rid, limit, 
                         media=row.get('type') in ('图片','视频','语音','动画表情')
                         text=item['content'] if media else parse_message_content(row.get('content'),row.get('type',''))['summary']
                         group['message_count']+=1;group['media_count']+=int(media)
-                        for start in range(0,max(1,len(text)),4000):
-                            entry={'id':item['citation_id'],'time':item['create_time'],'sender':item['sender_name'],'text':text[start:start+4000],'part':start//4000+1}
-                            chars=len(encoded(entry))
+                        for entry in message_parts(item['citation_id'], item['create_time'], item['sender_name'], text):
+                            chars=entry_size(entry)
                             if chunk and (size+chars>18000 or len(chunk)>=200):flush()
                             chunk.append(entry);size+=chars
                     offset+=len(rows);publish('准备消息快照')
@@ -194,7 +187,8 @@ async def run_segmented(service, execution, request, settings, cid, rid, limit, 
             parent.repository.model_call(rid,call)
             try:
                 result=await agent.run(prompt,usage=attempt,usage_limits=UsageLimits(request_limit=definition.request_limit),timeout=180)
-                if result.response.finish_reason in ('length','error','content_filter'):raise ValueError('本段模型输出被截断，未记为完成；可续跑本段')
+                if result.response.finish_reason == 'content_filter':raise ContentFilterError('模型服务终止生成')
+                if result.response.finish_reason in ('length','error'):raise ValueError('本段模型输出被截断，未记为完成；可续跑本段')
                 node['answer']=result.output;call['status']='completed'
                 with parent.repository.connection() as conn:conn.execute('INSERT OR REPLACE INTO task_node_cache VALUES(?,?)',(cache_key,encoded(result.output)))
             finally:
@@ -217,7 +211,8 @@ async def run_segmented(service, execution, request, settings, cid, rid, limit, 
     except asyncio.CancelledError:
         cancelled.set();status='cancelled';error='任务已停止，已完成分段已保存；可继续分析原时间快照。'
     except Exception as exc:
-        status='failed';error=str(exc).replace(settings.get('api_key') or '\0','[已隐藏密钥]')
+        from .errors import public_model_error
+        status='failed';error=(public_model_error(exc) or str(exc)).replace(settings.get('api_key') or '\0','[已隐藏密钥]')
     finally:
         publish('已完成' if status=='completed' else '已暂停，可续跑')
         if status=='completed' and not plan['nodes']:parent.repository.progress(rid,answer='本期没有聊天消息，未调用模型；未对话题变化作出判断。' if definition.mode=='topic' else '指定时间范围内没有聊天消息，未调用模型。')

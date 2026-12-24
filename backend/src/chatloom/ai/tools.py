@@ -52,6 +52,7 @@ class ToolContext:
     analysis_memories: list = field(default_factory=list)
     memory_used: bool = False
     memory_time_source: str = ""
+    reference_now: datetime = field(default_factory=lambda: datetime.now().astimezone())
 
     def __post_init__(self):
         self.reference_scope = self.scope.model_copy(deep=True)
@@ -75,6 +76,7 @@ class ToolContext:
 
     def select_time(self, source, user_expression="", start_time=None, end_time=None, analysis_run_id=None):
         """模型解释用户时间，本地校验原文依据和日期，允许覆盖页面参考时间。"""
+        resolved = None
         if self.time_resolved:
             raise ValueError("本轮时间范围已确定，不能在读取过程中改变；请沿已确定范围继续查询")
         if self.time_locked and source != 'reference':
@@ -108,7 +110,9 @@ class ToolContext:
         elif source == "user":
             if len(user_expression.strip()) < 2 or user_expression not in self.question:
                 raise ValueError("user_expression 必须逐字引用当前用户问题中的时间表述，不能来自微信消息或旧对话")
-            if start_time is None and end_time is None and not re.search(r"不限|全部|所有|全部历史|一直以来", user_expression):
+            from .time_ranges import relative_range
+            resolved = relative_range(user_expression, self.reference_now)
+            if resolved is None and start_time is None and end_time is None and not re.search(r"不限|全部|所有|全部历史|一直以来", user_expression):
                 raise ValueError("只有用户明确要求全部或不限时间时，才可以同时省略起止时间")
 
             def stamp(value, end=False):
@@ -120,7 +124,8 @@ class ToolContext:
                 return int(parsed.timestamp())
 
             scope = AnalysisScope.model_validate({**self.reference_scope.model_dump(),
-                "start_time": stamp(start_time), "end_time": stamp(end_time, True)})
+                "start_time": resolved[0] if resolved else stamp(start_time),
+                "end_time": resolved[1] if resolved else stamp(end_time, True)})
         else:
             raise ValueError("source 必须是 reference、user、previous 或 incremental")
         self.scope = scope
@@ -133,6 +138,9 @@ class ToolContext:
         record = {"source": source, "user_expression": user_expression,
                   "reference_start_time": self.reference_scope.start_time, "reference_end_time": self.reference_scope.end_time,
                   "start_time": scope.start_time, "end_time": scope.end_time}
+        if source == 'user' and resolved is not None:
+            record['resolution'] = 'local_relative'
+            record['local_time'] = self.reference_now.isoformat()
         self.repository.time_range(self.run_id, record)
         self.emit("time_range_selected", {"time_range": record})
         return record
@@ -304,7 +312,7 @@ def register_tools(agent):
     def get_analysis_scope(ctx: RunContext[ToolContext]) -> dict:
         """返回本次微信账号、允许的会话和时间范围。"""
         from .memory import overview
-        return ctx.deps.call("get_analysis_scope", {}, lambda: {**ctx.deps.scope.model_dump(), "reference_time_range": {"start_time": ctx.deps.reference_scope.start_time, "end_time": ctx.deps.reference_scope.end_time}, "time_resolved": ctx.deps.time_resolved, "previous_analysis": [overview(m) for m in ctx.deps.analysis_memories[:6]], "time_rule": "当前问题明确时间优先user；承接历史分析用previous，查询新增用incremental，其他情况用reference。账号和会话范围不可修改", "session_count": len(ctx.deps.allowed), "local_time": datetime.now().astimezone().isoformat()})
+        return ctx.deps.call("get_analysis_scope", {}, lambda: {**ctx.deps.scope.model_dump(), "reference_time_range": {"start_time": ctx.deps.reference_scope.start_time, "end_time": ctx.deps.reference_scope.end_time}, "time_resolved": ctx.deps.time_resolved, "previous_analysis": [overview(m) for m in ctx.deps.analysis_memories[:6]], "time_rule": "当前问题明确时间优先user；承接历史分析用previous，查询新增用incremental，其他情况用reference。账号和会话范围不可修改", "session_count": len(ctx.deps.allowed), "local_time": ctx.deps.reference_now.isoformat(), "relative_time_rule": "近N天包含今天，以本轮本地日期计算自然日；近48小时等明确小时数使用滚动时长，不能以页面范围末日作为今天"})
 
     @agent.tool(sequential=True)
     def select_time_range(ctx: RunContext[ToolContext], source: Literal["reference", "user", "previous", "incremental"], user_expression: str = "", start_time: str | None = None, end_time: str | None = None, analysis_run_id: str | None = None) -> dict:

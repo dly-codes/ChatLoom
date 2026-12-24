@@ -5,8 +5,8 @@
       "source": "wechat_ai/agent.py",
       "destination": "backend/src/chatloom/ai/agent.py",
       "source_sha256": "083423736b25327e7a05b8ef8c6424c0f29c11c1f0e9b4cf1e8c99dcdfae9662",
-      "destination_sha256": "c3f4d8c02b499cb6c8fb3333ef4b956135afb180b963746b0cdf5cd4c913c890",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承"
+      "destination_sha256": "350a99b3180602368393f31c9cd648b2324a5324935fec31e64d8bf240b476cd",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承；普通问答预算续跑、读取进度检查点及对应界面通信支持；常见相对时间按本地日期确定性换算，校验旧问答时间范围"
     },
     {
       "source": "wechat_ai/backend.py",
@@ -40,8 +40,8 @@
       "source": "wechat_ai/dashboard.py",
       "destination": "backend/src/chatloom/ai/dashboard.py",
       "source_sha256": "cce63c3451a0bb22be7ad545b8c397c571febd04efe81518301b6415d9667f0c",
-      "destination_sha256": "f1721f6fc715f9a7f13db2d07369f8051c06e3b063b74b2d1b1f99d2eb7439bb",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试"
+      "destination_sha256": "5c6ad85d19e41e2a2c7a160213c476b6f2ea65ccdf7a975fc6ef5962f41e8817",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；模型服务错误分类与响应正文脱敏，兼容历史内容过滤错误"
     },
     {
       "source": "wechat_ai/dashboard_store.py",
@@ -75,29 +75,29 @@
       "source": "wechat_ai/README.md",
       "destination": "backend/src/chatloom/ai/README.md",
       "source_sha256": "7c44d0ffdd9c87944ba4f96d0b9261a14cb1d1c09d40c651d1bd732b3bad2e81",
-      "destination_sha256": "c212ed7bd897d0e1710ef913086bb93ae8508068e87d5f8ef29e12c4453b3e92",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新ChatLoom路径、启动步骤与架构说明；更新预算配置与连接测试说明；对话分析记忆、按需证据复用与范围继承；清理已移除文档目录的链接"
+      "destination_sha256": "707ec41b008bac1b0393d5b64818b789444f2efea79c67edbfb8a9b7af68b104",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；公开文档整理：更新ChatLoom路径、启动步骤与架构说明；更新预算配置与连接测试说明；对话分析记忆、按需证据复用与范围继承；清理已移除文档目录的链接；普通问答预算续跑、读取进度检查点及对应界面通信支持；常见相对时间按本地日期确定性换算，校验旧问答时间范围；模型服务错误分类与响应正文脱敏，兼容历史内容过滤错误；普通大范围总结自动分段、独立上下文与分层汇总续跑；分段超时独立计时、保留进度续跑及未知用量标记；分段结果校验错误分类及安全诊断统计；分段短引用编号与真实消息身份的严格映射；分段结果仅后台持久化，界面只展示完整最终报告；默认最多4并发的依赖调度、预算预留及边界背景；移除固定并行上限，按预算及依赖派发并保留请求时间线"
     },
     {
       "source": "wechat_ai/repository.py",
       "destination": "backend/src/chatloom/ai/repository.py",
       "source_sha256": "3b242caf632701fd497a1af8dc023ad343bb1974deb94c7a7c10683189327701",
-      "destination_sha256": "4b31fb68e32176d349ca033da7717d857dbc2174f200ed0b60ace69f47ff0d95",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验"
+      "destination_sha256": "16af7b32656141b109b03554894dd2dc0e4074773606c634011525d5025de579",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验；普通问答预算续跑、读取进度检查点及对应界面通信支持；模型服务错误分类与响应正文脱敏，兼容历史内容过滤错误；普通大范围总结自动分段、独立上下文与分层汇总续跑；分段超时独立计时、保留进度续跑及未知用量标记；分段结果仅后台持久化，界面只展示完整最终报告；移除固定并行上限，按预算及依赖派发并保留请求时间线"
     },
     {
       "source": "wechat_ai/service.py",
       "destination": "backend/src/chatloom/ai/service.py",
       "source_sha256": "51d30ec1157d8b2a943b68e6b9e408ea10d008855e8c335c8f66749f50dea850",
-      "destination_sha256": "10e3387adce7a927478658dad1d76c95a44bb33829cf0b5199646dd21a06055e",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承"
+      "destination_sha256": "5bb599eef70525954abc533fadb97f669767d68d71bd8644f510b29a4e275100",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；普通问答预算续跑、读取进度检查点及对应界面通信支持；模型服务错误分类与响应正文脱敏，兼容历史内容过滤错误；普通大范围总结自动分段、独立上下文与分层汇总续跑；分段超时独立计时、保留进度续跑及未知用量标记"
     },
     {
       "source": "wechat_ai/summary_rules.py",
       "destination": "backend/src/chatloom/ai/summary_rules.py",
       "source_sha256": "d49a9bcbf4de0386465cb7b21c86280ab0c5ab45cbe3b50a22486c1073729ff1",
       "destination_sha256": "36f6d333671214388014f852f209ddb593ddcf15d367107cdf75b4b0976562c7",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；普通大范围总结自动分段、独立上下文与分层汇总续跑"
     },
     {
       "source": "wechat_ai/TASKS.md",
@@ -124,8 +124,8 @@
       "source": "wechat_ai/task_runner.py",
       "destination": "backend/src/chatloom/ai/task_runner.py",
       "source_sha256": "3c14fffbfe5caafa591a49632193e756a1e9be7f986636310a48f1e714e7fd8d",
-      "destination_sha256": "d5f6e0b9bd4869e461412cfc2e0b7fbafdef0704791e0557ae72a66f9fdd136b",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本"
+      "destination_sha256": "8f37dde9ce963674f6b987849335f23819ff797ee6a23497abd2e305a6647412",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；模型服务错误分类与响应正文脱敏，兼容历史内容过滤错误；普通大范围总结自动分段、独立上下文与分层汇总续跑"
     },
     {
       "source": "wechat_ai/task_store.py",
@@ -145,8 +145,8 @@
       "source": "wechat_ai/tools.py",
       "destination": "backend/src/chatloom/ai/tools.py",
       "source_sha256": "7c9d6c44d4d9de6b528e284f1ddc8ef1255766b8287c9a8b93b029894fdc1619",
-      "destination_sha256": "8f83ce8933b175d8eef9a1559d5901410be4c345b6aca8be4968825bc6b4711e",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验"
+      "destination_sha256": "1c1feccc42a41329fe0e620aac8b118237bc71d2914759d6c541d26b62d9c3fd",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；对话分析记忆、按需证据复用与范围继承；记忆水位与引用边界校验；常见相对时间按本地日期确定性换算，校验旧问答时间范围"
     },
     {
       "source": "wechat_ai/verify_briefing.py",
@@ -264,8 +264,8 @@
       "source": "desktop/index.html",
       "destination": "apps/desktop/public/workspace/index.html",
       "source_sha256": "1814847b50f4bfed2a4b8b02358fdb8e10267e611be8a05b59787864093e4d9e",
-      "destination_sha256": "f681ac9e7c8041691ba0bf188637d08a454d14064756442cf8791e4f81ae2009",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；会话与消息加载反馈，区分连接、读取、空数据及失败状态"
+      "destination_sha256": "9001750b37664620d121755c42e947aa3fbc2aa776083373db31a7ce0b357b18",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；会话与消息加载反馈，区分连接、读取、空数据及失败状态；默认最多4并发的依赖调度、预算预留及边界背景；移除固定并行上限，按预算及依赖派发并保留请求时间线"
     },
     {
       "source": "desktop/renderer.js",
@@ -278,8 +278,8 @@
       "source": "desktop/ai_renderer.js",
       "destination": "apps/desktop/public/workspace/ai_renderer.js",
       "source_sha256": "ccd0d809023a176c081db47ecdbd883c61a3bede83765902669a0cbbbdf877d2",
-      "destination_sha256": "63f77677f303de15d1cdf65dcef0a71632c3afbc998068c02ffbee3f650bdf71",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；统一设置入口、图标全屏与移除界面许可入口"
+      "destination_sha256": "62318a01d5f84a6b8bfa4aa994e6bde7fecd75083d86aeea496419c9065a35f3",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；对话分析记忆、按需证据复用与范围继承；统一设置入口、图标全屏与移除界面许可入口；普通问答预算续跑、读取进度检查点及对应界面通信支持；普通大范围总结自动分段、独立上下文与分层汇总续跑；分段超时独立计时、保留进度续跑及未知用量标记；分段结果校验错误分类及安全诊断统计；分段结果仅后台持久化，界面只展示完整最终报告；默认最多4并发的依赖调度、预算预留及边界背景；移除固定并行上限，按预算及依赖派发并保留请求时间线"
     },
     {
       "source": "desktop/dashboard_renderer.js",
@@ -320,8 +320,8 @@
       "source": "desktop/ai.css",
       "destination": "apps/desktop/public/workspace/ai.css",
       "source_sha256": "8c2931adbfdeeecf20822aaa8c673eb854796f79e80520361b5c447bca478142",
-      "destination_sha256": "46f306d7475eb558eb211080cd63421a05b5e65efcb9b8abdec78b3335f43432",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；统一视觉层级、AI长文排版、列表与看板卡片样式"
+      "destination_sha256": "e64c5ef60ae9d13b7a2e9d6616be9dafc00ddcd974a769622c922032086d42ef",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；统一设置入口、图标全屏与移除界面许可入口；设置窗口固定关闭图标，内容独立滚动；统一视觉层级、AI长文排版、列表与看板卡片样式；普通问答预算续跑、读取进度检查点及对应界面通信支持"
     },
     {
       "source": "desktop/dashboard.css",
@@ -355,8 +355,8 @@
       "source": "desktop/preload.js",
       "destination": "apps/desktop/electron/preload.cjs",
       "source_sha256": "3f7c7d5cb942dc66913bad601293c5371908887e4536930a2ef2349d3f88acca",
-      "destination_sha256": "832ccfdf405f0257fa8751c09b329fa12b4c4cc6f4af8816b1a652d0ca918054",
-      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试"
+      "destination_sha256": "a76a0ee4efdf0aef473c0c9db3d13252ba49692cd15b14cc606298bb6cf41cf0",
+      "changes": "模块重命名、读取端口/宿主通信重构、保留功能与原声明；这是迁移版本而非上游原样副本；增加可配置分析预算与模型连接测试；普通问答预算续跑、读取进度检查点及对应界面通信支持"
     },
     {
       "source": "desktop/media_protocol.js",
@@ -376,8 +376,8 @@
       "source": "desktop/account_detection.py",
       "destination": "backend/src/chatloom/adapters/wechat/gateway.py",
       "source_sha256": "4fc5b301bc8d9094d36c4da39bd4317126733550f5e8d1d3df90c2a404436521",
-      "changes": "按原进程句柄与密钥校验识别在线账号，增加版本入口",
-      "destination_sha256": "3f62a567f61668d5e9bac1f9de270e6d88c4e9dea907d741c7e2469bba7f6da7"
+      "changes": "按原进程句柄与密钥校验识别在线账号，增加版本入口；版本登记仅作提示，未登记版本也尝试实际连接并保留读取错误",
+      "destination_sha256": "3c9bb0ab842ed39c5811f9e6effae0341f24f8621f5733a4e06921ac1bd74fbf"
     },
     {
       "source": "desktop/main.js",
@@ -385,6 +385,26 @@
       "source_sha256": "f034893a0a9046e718264f4335a3ded65cef7ca8522688c4acf8a09b26240489",
       "changes": "沿用经过验证的IPC、媒体与托盘功能，改接本地API",
       "destination_sha256": "55cc049629ca165690046352e9260e8ee8ac2b27196689eac108bf25c856759f"
+    },
+    {
+      "source": "wechat_ai/task_runner.py",
+      "source_sha256": "3c14fffbfe5caafa591a49632193e756a1e9be7f986636310a48f1e714e7fd8d",
+      "destination": "backend/src/chatloom/ai/segmentation.py",
+      "destination_sha256": "21c3273e4be2a4950dfa457e16633d66b1721ed85ea2f0fdf32c83018f82dc16",
+      "changes": "由既有分段任务实现派生，抽取共用消息拆分及汇总计划，扩展普通问答自动分段、独立模型上下文、流式事件与检查点；保留原声明及许可证，并非上游原样副本；默认最多4并发的依赖调度、预算预留及边界背景"
+    },
+    {
+      "source": "wechat_ai/task_runner.py",
+      "source_sha256": "3c14fffbfe5caafa591a49632193e756a1e9be7f986636310a48f1e714e7fd8d",
+      "destination": "backend/src/chatloom/ai/segmented_chat.py",
+      "destination_sha256": "07cba60732e0ac129bb3f38eca1bf95525b21df9656d55a60e41722afcd45623",
+      "changes": "由既有分段任务实现派生，抽取共用消息拆分及汇总计划，扩展普通问答自动分段、独立模型上下文、流式事件与检查点；保留原声明及许可证，并非上游原样副本；分段超时独立计时、保留进度续跑及未知用量标记；分段结果校验错误分类及安全诊断统计；分段短引用编号与真实消息身份的严格映射；分段结果仅后台持久化，界面只展示完整最终报告；默认最多4并发的依赖调度、预算预留及边界背景；移除固定并行上限，按预算及依赖派发并保留请求时间线",
+      "additional_sources": [
+        {
+          "source": "wechat_ai/service.py",
+          "source_sha256": "51d30ec1157d8b2a943b68e6b9e408ea10d008855e8c335c8f66749f50dea850"
+        }
+      ]
     }
   ]
 }

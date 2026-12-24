@@ -13,7 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from pydantic_ai import Agent
-from pydantic_ai.exceptions import UsageLimitExceeded, UnexpectedModelBehavior
+from pydantic_ai.exceptions import UsageLimitExceeded, UnexpectedModelBehavior, ContentFilterError
 from pydantic_ai.messages import ModelRequest, ModelResponse, UserPromptPart, PartStartEvent, PartDeltaEvent, TextPart, TextPartDelta
 from pydantic_ai.usage import UsageLimits, RunUsage
 
@@ -21,6 +21,7 @@ from .agent import create_agent
 from .models import AskRequest
 from .repository import Repository
 from .tools import SKILLS, ToolContext, skill_text
+from .errors import public_model_error, CONTENT_FILTER_MESSAGE, is_timeout_error
 
 
 def explain_limit(error):
@@ -112,6 +113,20 @@ class AIService:
                     self.emit({"event": "run_cancelled", "run_id": self.active_id})
                 return {"cancelled": True}
             return {"cancelled": False}
+        if method == 'resume':
+            if self.active and not self.active.done():
+                raise ValueError('当前有 AI 任务运行，请等待完成或先停止')
+            from .continuation import prepare
+            settings = repo.get_settings(reveal=True)
+            request, previous, usage, ceilings = prepare(repo, params, settings)
+            agent = create_agent(settings, request.skill, self.model)
+            rid = previous['id']; cid = previous['conversation_id']
+            repo.progress(rid, status='running', error=None)
+            self.active_id = rid; self.cancelled = threading.Event()
+            self.active = asyncio.create_task(self._run(request, settings, agent, cid, rid,
+                self.cancelled, limits=ceilings, continuation=previous, initial_usage=usage))
+            return {'conversation_id': cid, 'run_id': rid, 'limits': ceilings,
+                    'added_tokens': settings['token_limit']}
         if method == "ask":
             if self.active and not self.active.done():
                 raise ValueError("当前回答尚未结束，请先停止或等待完成")
@@ -129,11 +144,16 @@ class AIService:
             return {"conversation_id": cid, "run_id": rid}
         raise ValueError("不支持的 AI 操作")
 
-    async def _run(self, request, settings, agent, cid, rid, cancelled, limits=None, scheduled=False, task_execution_id=None, context_override=None):
-        answer = ""
+    async def _run(self, request, settings, agent, cid, rid, cancelled, limits=None, scheduled=False, task_execution_id=None, context_override=None, continuation=None, initial_usage=None):
+        answer = continuation['answer'] if continuation else ""
         context = None
-        usage = RunUsage()
+        usage = initial_usage if initial_usage is not None else RunUsage()
         sequence = 0
+        if continuation:
+            with self.repository.connection() as conn:
+                sequence = conn.execute('SELECT COALESCE(MAX(sequence),0) FROM model_calls WHERE run_id=?', (rid,)).fetchone()[0]
+        ceilings = limits or {'requests': settings.get('request_limit', 20),
+            'tools': 80 if scheduled else settings.get('tool_limit', 40), 'tokens': settings.get('token_limit', 120000)}
         loop = asyncio.get_running_loop()
 
         def event(name, payload):
@@ -143,8 +163,11 @@ class AIService:
             refs = list(context.citations.values()) if context else []
             self.repository.progress(rid, answer=answer, status=status, error=error,
                                      citations=json.dumps(refs, ensure_ascii=False), usage=json.dumps(asdict(usage), default=str))
+            if context and not scheduled:
+                from .continuation import checkpoint
+                checkpoint(self.repository, context, settings, ceilings)
 
-        event("run_started", {})
+        event("run_started", {'limits': ceilings})
         try:
             context = context_override or await asyncio.to_thread(self._context, request, rid, event, cancelled, scheduled)
             context.emit=event
@@ -153,16 +176,38 @@ class AIService:
             # 只注入有预算的主题目录；完整分析通过工具按需分页，不回放消息原文轨迹。
             history = []
             memory_prompt = context_prompt(context.analysis_memories, request.question)
+            prompt = request.question + memory_prompt
+            if continuation:
+                from .continuation import restore, history as saved_history, resume_prompt
+                restore(context, continuation)
+                event('run_resumed', {'limits': ceilings, 'added_tokens': settings['token_limit']})
+                if continuation['time_range']:
+                    event('time_range_selected', {'time_range': continuation['time_range']})
+                from .segmented_chat import load_plan, run_segmented_chat
+                if load_plan(self.repository, rid) is not None:
+                    await run_segmented_chat(self, request, settings, context, cid, rid, usage, ceilings, event)
+                    return
+                history = saved_history(continuation)
+                prompt = resume_prompt(continuation)
+                event('read_coverage', {'coverage': context.read_coverage()})
             last_save = time.monotonic()
+            handoff = False
             # 遍历完整图流程，文本和工具调用同轮出现时也必须继续执行工具。
             async with agent.iter(
-                request.question + memory_prompt, deps=context, message_history=history,
-                usage_limits=UsageLimits(request_limit=(limits or {}).get('requests',settings.get('request_limit',20)), tool_calls_limit=80 if scheduled else settings.get('tool_limit',40), total_tokens_limit=(limits or {}).get('tokens',settings.get('token_limit',120000))),
+                prompt, deps=context, message_history=history,
+                usage_limits=UsageLimits(request_limit=ceilings['requests'], tool_calls_limit=ceilings.get('tools', 80 if scheduled else settings.get('tool_limit',40)), total_tokens_limit=ceilings['tokens']),
                 timeout=600,
                 usage=usage,
             ) as agent_run:
                 async for node in agent_run:
                     if Agent.is_model_request_node(node):
+                        if not scheduled and context.time_resolved:
+                            from .segmented_chat import should_segment, run_segmented_chat
+                            if await should_segment(request, context):
+                                handoff = True
+                                break
+                        # 在下一次模型请求前保存已执行工具状态，不重放历史副作用。
+                        save_partial()
                         sequence += 1
                         started = time.monotonic()
                         requests_before = usage.requests
@@ -209,44 +254,60 @@ class AIService:
                             self.repository.model_call(rid, record)
                             self.repository.progress(rid, usage=json.dumps(asdict(usage), default=str))
                             event("model_call", {"call": record, "usage": asdict(usage)})
-                result = agent_run.result
-                if result is None:
-                    raise RuntimeError("Agent 未返回最终分析结果")
-                answer = result.output
-                if result.response.finish_reason in ("length", "content_filter", "error"):
-                    reason = "模型输出达到长度上限或被服务中断，回答尚未完成。请缩小范围或继续提问。"
-                    save_partial("incomplete", reason)
-                    refs = [ref for ref in context.citations.values() if f"[W:{ref['citation_id']}]" in answer]
-                    event("run_incomplete", {"answer": answer, "error": reason, "citations": refs})
-                    return
-                # 只展示可以回溯到真实工具结果的引用。
-                answer = re.sub(r"\[W:([a-f0-9]+)\]", lambda m: m[0] if m[1] in context.citations else "（引用未核实）", answer)
-                ids = set(re.findall(r"\[W:([a-f0-9]+)\]", answer))
-                citations = [ref for key, ref in context.citations.items() if key in ids]
-                usage = result.usage
-                self.repository.progress(rid, answer=answer, status="completed",
-                    history=json.dumps({"format": 1, "library_version": version("pydantic-ai-slim"), "messages": json.loads(result.all_messages_json())}, ensure_ascii=False), citations=json.dumps(citations, ensure_ascii=False),
-                    usage=json.dumps(asdict(usage), default=str))
+                if not handoff:
+                    result = agent_run.result
+                    if result is None:
+                        raise RuntimeError("Agent 未返回最终分析结果")
+                    answer = result.output
+                    if result.response.finish_reason == 'content_filter':
+                        save_partial('failed', CONTENT_FILTER_MESSAGE)
+                        refs = [ref for ref in context.citations.values() if f"[W:{ref['citation_id']}]" in answer]
+                        event('run_failed', {'answer': answer, 'error': CONTENT_FILTER_MESSAGE,
+                              'citations': refs, 'can_resume': False})
+                        return
+                    if result.response.finish_reason in ("length", "content_filter", "error"):
+                        reason = "模型输出达到长度上限或被服务中断，回答尚未完成。请缩小范围或继续提问。"
+                        save_partial("incomplete", reason)
+                        refs = [ref for ref in context.citations.values() if f"[W:{ref['citation_id']}]" in answer]
+                        event("run_incomplete", {"answer": answer, "error": reason, "citations": refs, 'can_resume': not scheduled})
+                        return
+                    # 只展示可以回溯到真实工具结果的引用。
+                    answer = re.sub(r"\[W:([a-f0-9]+)\]", lambda m: m[0] if m[1] in context.citations else "（引用未核实）", answer)
+                    ids = set(re.findall(r"\[W:([a-f0-9]+)\]", answer))
+                    citations = [ref for key, ref in context.citations.items() if key in ids]
+                    usage = result.usage
+                    self.repository.progress(rid, answer=answer, status="completed",
+                        history=json.dumps({"format": 1, "library_version": version("pydantic-ai-slim"), "messages": json.loads(result.all_messages_json())}, ensure_ascii=False), citations=json.dumps(citations, ensure_ascii=False),
+                        usage=json.dumps(asdict(usage), default=str))
+            if handoff:
+                # 原问答图退出后再执行分段，避免600秒外层时限覆盖所有分段。
+                await run_segmented_chat(self, request, settings, context, cid, rid, usage, ceilings, event)
+                return
             event("run_completed", {"answer": answer, "citations": citations})
         except asyncio.CancelledError:
             cancelled.set()
             save_partial("cancelled")
             refs = [ref for ref in context.citations.values() if f"[W:{ref['citation_id']}]" in answer] if context else []
-            event("run_cancelled", {"answer": answer, "citations": refs})
+            event("run_cancelled", {"answer": answer, "citations": refs, 'can_resume': bool(context) and not scheduled})
         except Exception as exc:
             # 模型错误可能带请求信息，不能将 API Key 写进历史或页面。
-            error = str(exc)
+            error = public_model_error(exc) or str(exc)
             if settings.get("api_key"):
                 error = error.replace(settings["api_key"], "[已隐藏密钥]")
-            status = "incomplete" if isinstance(exc, UsageLimitExceeded) else "failed"
-            if status == "incomplete":
+            status = "incomplete" if isinstance(exc, UsageLimitExceeded) or is_timeout_error(exc) else "failed"
+            if isinstance(exc, UsageLimitExceeded):
                 error = explain_limit(exc)
-            elif isinstance(exc, UnexpectedModelBehavior) and context and not context.data_queries and not context.citations:
+            elif isinstance(exc, UnexpectedModelBehavior) and not isinstance(exc, ContentFilterError) and context and not context.data_queries and not context.citations:
                 status = "incomplete"
-                error = "模型未完成聊天内容查询与分析。请重试，或检查所选模型是否支持工具调用。"
+                with self.repository.connection() as conn:
+                    last_error = conn.execute("SELECT result FROM tool_calls WHERE run_id=? AND result LIKE '%\"error\"%' ORDER BY id DESC LIMIT 1", (rid,)).fetchone()
+                detail = json.loads(last_error[0]).get('error') if last_error else None
+                error = ('模型未完成聊天内容查询与分析：' + detail + '。未完成分析请使用原回答的「继续分析」；查询新增进展才使用增量时间。') if detail else '模型未完成聊天内容查询与分析。请重试，或检查所选模型是否支持工具调用。'
+            if settings.get('api_key'):
+                error = error.replace(settings['api_key'], '[已隐藏密钥]')
             save_partial(status, error)
             refs = [ref for ref in context.citations.values() if f"[W:{ref['citation_id']}]" in answer] if context else []
-            event("run_incomplete" if status == "incomplete" else "run_failed", {"error": error, "answer": answer, "citations": refs})
+            event("run_incomplete" if status == "incomplete" else "run_failed", {"error": error, "answer": answer, "citations": refs, 'can_resume': status == 'incomplete' and bool(context) and not scheduled})
 
     async def close(self):
         await self.tasks.close()
